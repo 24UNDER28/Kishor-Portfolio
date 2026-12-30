@@ -19,8 +19,7 @@ export default function Header() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("lenis-stopped", open);
-    if (open) document.body.style.overflow = "hidden";
-    else document.body.style.overflow = "";
+    document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
@@ -31,21 +30,21 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        scrolled || open
-          ? "border-b border-line bg-paper/85 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+      className={`fixed inset-x-0 top-0 z-[70] transition-colors duration-500 ${
+        scrolled || open ? "border-b border-white/10 bg-night/80 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-[4.5rem] w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
-        <a href="#top" className="group flex items-center gap-3" aria-label={`${site.name} — home`}>
-          <span className="relative grid size-10 shrink-0 place-items-center rounded-xl bg-ink font-display text-lg font-bold text-white transition-colors duration-300 group-hover:bg-cobalt">
-            K
-            <span className="absolute -right-1 -top-1 size-2.5 rounded-full border-2 border-paper bg-success" />
+      {/* Scroll progress (GSAP scrub, data-progress) */}
+      <div data-progress aria-hidden className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-cobalt via-cobalt-bright to-amber" />
+
+      <div className="mx-auto flex h-[4.25rem] w-full max-w-[100rem] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+        <a href="#top" className="group flex items-center gap-3" aria-label={`${site.name} — home`} data-cursor="TOP">
+          <span className="relative grid size-10 shrink-0 place-items-center rounded-full border border-white/25 font-display text-base font-extrabold text-paper transition-colors duration-300 group-hover:border-cobalt group-hover:bg-cobalt">
+            K<span className="text-cobalt-bright transition-colors group-hover:text-white">.</span>
           </span>
           <span className="leading-tight">
-            <span className="block text-sm font-semibold tracking-tight text-ink">{site.name}</span>
-            <span className="hidden text-xs text-muted-foreground sm:block">{site.role}</span>
+            <span className="block text-sm font-semibold tracking-tight text-paper">{site.name}</span>
+            <span className="hidden text-[11px] text-muted-foreground sm:block">{site.role}</span>
           </span>
         </a>
 
@@ -54,41 +53,37 @@ export default function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-cobalt-tint/70 hover:text-ink"
+              className="group relative rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-paper"
             >
               {item.label}
+              <span className="absolute inset-x-3.5 -bottom-0.5 h-px origin-right scale-x-0 bg-amber transition-transform duration-300 ease-out group-hover:origin-left group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
           <span className="hidden items-center gap-2 text-xs font-medium text-muted-foreground xl:flex">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-success" />
-            </span>
+            <span className="size-2 animate-pulse-dot rounded-full bg-success" />
             {site.availability}
           </span>
-
           <span className="hidden sm:inline-block">
             <Magnetic>
               <a
                 href="#contact"
-                className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-cobalt"
+                className="inline-flex items-center gap-1.5 rounded-full bg-paper px-5 py-2.5 text-sm font-semibold text-night transition-colors duration-300 hover:bg-cobalt hover:text-white"
               >
                 Start a project
                 <ArrowUpRight size={16} aria-hidden />
               </a>
             </Magnetic>
           </span>
-
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="grid size-10 place-items-center rounded-full border border-line bg-surface text-ink md:hidden"
+            className="grid size-10 place-items-center rounded-full border border-white/20 text-paper md:hidden"
           >
             {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
           </button>
@@ -100,27 +95,27 @@ export default function Header() {
           <m.nav
             id="mobile-menu"
             aria-label="Mobile"
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
+            exit={{ opacity: 0, y: -16 }}
             transition={{ type: "spring", stiffness: 260, damping: 28 }}
-            className="border-t border-line bg-paper/95 px-5 pb-8 pt-4 backdrop-blur-md md:hidden"
+            className="border-t border-white/10 bg-night/95 px-5 pb-8 pt-4 backdrop-blur-md md:hidden"
           >
             <ul className="flex flex-col">
               {nav.map((item, i) => (
                 <m.li
                   key={item.href}
-                  initial={{ opacity: 0, x: -14 }}
+                  initial={{ opacity: 0, x: -18 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 + i * 0.05, duration: 0.3, ease: "easeOut" }}
+                  transition={{ delay: 0.05 + i * 0.06, type: "spring", stiffness: 320, damping: 26 }}
                 >
                   <a
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-center justify-between border-b border-line py-4 font-display text-2xl font-bold tracking-tight text-ink"
+                    className="flex items-center justify-between border-b border-white/10 py-4 font-display text-3xl font-extrabold tracking-tight text-paper"
                   >
                     {item.label}
-                    <ArrowUpRight size={20} className="text-cobalt" aria-hidden />
+                    <ArrowUpRight size={22} className="text-cobalt-bright" aria-hidden />
                   </a>
                 </m.li>
               ))}
@@ -128,10 +123,7 @@ export default function Header() {
             <p className="type-data mt-6 text-muted-foreground">
               {site.location} · {site.coordinates}
             </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="mt-3 block text-sm font-medium text-cobalt underline underline-offset-4"
-            >
+            <a href={`mailto:${site.email}`} className="mt-3 block text-sm font-medium text-cobalt-bright underline underline-offset-4">
               {site.email}
             </a>
           </m.nav>

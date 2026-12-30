@@ -5,26 +5,22 @@ import Year from "./Year";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-5 py-12 sm:px-8 lg:px-10">
+    <footer className="relative overflow-hidden border-t border-white/10">
+      <div className="mx-auto w-full max-w-[100rem] px-5 pt-14 sm:px-8 lg:px-12">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-ink font-display text-lg font-bold text-white">
-              K
+            <span className="grid size-10 place-items-center rounded-full border border-white/25 font-display text-base font-extrabold text-paper">
+              K<span className="text-cobalt-bright">.</span>
             </span>
             <div className="leading-tight">
-              <p className="text-sm font-semibold tracking-tight text-ink">{site.name}</p>
+              <p className="text-sm font-semibold tracking-tight text-paper">{site.name}</p>
               <p className="text-xs text-muted-foreground">© <Year /> All rights reserved.</p>
             </div>
           </div>
 
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
             {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-ink"
-              >
+              <a key={item.href} href={item.href} className="text-sm font-medium text-muted-foreground transition-colors hover:text-paper">
                 {item.label}
               </a>
             ))}
@@ -35,16 +31,25 @@ export default function Footer() {
             <a
               href="#top"
               aria-label="Back to top"
-              className="grid size-11 place-items-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white"
+              className="grid size-11 place-items-center rounded-full border border-white/20 text-paper transition-colors hover:border-amber hover:bg-amber hover:text-night"
             >
               <ArrowUp size={17} aria-hidden />
             </a>
           </div>
         </div>
 
-        <p className="type-data border-t border-line pt-6 text-muted-foreground">
-          {site.coordinates} · Elev. {site.elevation} · Built with Next.js, GSAP, Lenis &amp;
-          Framer Motion
+        <p className="type-data mt-10 border-t border-white/10 pt-6 text-muted-foreground">
+          {site.coordinates} · ELEV. {site.elevation} · BUILT WITH NEXT.JS, GSAP, LENIS &amp; FRAMER MOTION
+        </p>
+      </div>
+
+      {/* Giant crawling name */}
+      <div aria-hidden className="pointer-events-none mt-4 overflow-hidden pb-2">
+        <p
+          data-footer-name
+          className="whitespace-nowrap font-display text-[13.5vw] font-extrabold uppercase leading-[0.85] tracking-tight text-paper/[0.13] will-change-transform"
+        >
+          {site.name} — {site.name} —
         </p>
       </div>
     </footer>

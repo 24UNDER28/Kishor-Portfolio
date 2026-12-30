@@ -1,48 +1,99 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AnimatePresence, m } from "framer-motion";
+import { Plus } from "lucide-react";
 import { capabilities } from "@/lib/data";
-import SectionHeading from "./SectionHeading";
 
+/**
+ * Spring accordion (Framer Motion): height animates on a spring,
+ * the plus icon rotates to an ×. One row open at a time.
+ */
 export default function Capabilities() {
+  const [open, setOpen] = useState<number | null>(0);
+
+  // Accordion height changes shift everything below — let ScrollTrigger
+  // re-measure once the spring settles.
+  useEffect(() => {
+    const t = window.setTimeout(() => window.dispatchEvent(new Event("resize")), 500);
+    return () => window.clearTimeout(t);
+  }, [open]);
+
   return (
-    <section id="capabilities" className="scroll-mt-24 border-t border-line bg-surface py-20 lg:py-28">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <SectionHeading
-          title="Capabilities"
-          intro="The stack is a means, not the message. Everything below is chosen per project — and every runtime dependency has to justify its bytes."
-        />
+    <section id="capabilities" className="relative scroll-mt-24 overflow-hidden border-t border-white/10 py-24 lg:py-36" aria-label="Capabilities">
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 size-[30rem] -translate-x-1/2 rounded-full bg-cobalt/10 blur-[130px]" />
+      <div className="relative mx-auto w-full max-w-[100rem] px-5 sm:px-8 lg:px-12">
+        <p data-reveal className="type-data text-amber">03 — CAPABILITIES</p>
+        <h2 className="type-display-2 mt-6 text-paper">
+          <span className="mask-line"><span data-line-inner>The full <em className="type-serif-italic text-cobalt-bright">arsenal,</em></span></span>
+          <span className="mask-line"><span data-line-inner>one <span className="text-outline">click</span> deep.</span></span>
+        </h2>
+        <p data-reveal className="mt-6 max-w-[56ch] leading-7 text-muted-foreground">
+          Every runtime dependency earns its bytes; build-time tools (Omniroute,
+          Graphify, 21st Dev, Agent Skills, Ponytail) never ship to visitors.
+          Open a row to see how each layer is actually built.
+        </p>
 
-        <div data-reveal-group className="mt-12 border-t border-line">
-          {capabilities.map((row) => (
-            <div
-              key={row.group}
-              className="grid gap-4 border-b border-line py-8 transition-colors duration-300 hover:bg-paper/70 sm:px-4 lg:grid-cols-[15rem_1fr] lg:items-center"
-            >
-              <h3 className="font-display text-lg font-bold tracking-tight text-ink">{row.group}</h3>
-              <ul className="flex flex-wrap gap-2">
-                {row.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-line bg-paper px-4 py-2 text-sm font-medium text-ink-2"
+        <div className="mt-14 border-t border-white/10">
+          {capabilities.map((row, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={row.group} data-reveal className="border-b border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  aria-controls={`cap-panel-${i}`}
+                  className="group flex w-full items-center justify-between gap-6 py-7 text-left sm:py-9"
+                >
+                  <span className="flex items-baseline gap-5 sm:gap-10">
+                    <span className="type-data text-cobalt-bright">{String(i + 1).padStart(2, "0")}</span>
+                    <span
+                      className={`font-display text-3xl font-extrabold tracking-tight transition-colors duration-300 sm:text-5xl ${
+                        isOpen ? "text-amber" : "text-paper group-hover:text-cobalt-bright"
+                      }`}
+                    >
+                      {row.group}
+                    </span>
+                  </span>
+                  <m.span
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                    className="grid size-12 shrink-0 place-items-center rounded-full border border-white/20 text-paper"
                   >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+                    <Plus size={20} aria-hidden />
+                  </m.span>
+                </button>
 
-        <div
-          data-reveal
-          className="mt-10 flex flex-col gap-3 rounded-[1.5rem] border border-cobalt/15 bg-cobalt-tint/50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
-        >
-          <p className="font-display text-lg font-bold tracking-tight text-ink">
-            Toolchain, honestly divided
-          </p>
-          <p className="max-w-xl text-sm leading-6 text-muted-foreground">
-            Runtime: Next.js, GSAP, Lenis, Framer Motion. Build-time only: Omniroute, Graphify,
-            21st Dev, Agent Skills and Ponytail — they never add a byte to your visitors&rsquo;
-            download. Full breakdown in the README.
-          </p>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <m.div
+                      id={`cap-panel-${i}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ type: "spring", stiffness: 180, damping: 30, mass: 0.9 }}
+                      className="overflow-hidden"
+                    >
+                      <ul className="flex flex-wrap gap-2.5 pb-10 pl-10 sm:pl-[4.5rem]">
+                        {row.items.map((item, j) => (
+                          <m.li
+                            key={item}
+                            initial={{ opacity: 0, y: 14 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.08 + j * 0.05, type: "spring", stiffness: 300, damping: 24 }}
+                            className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-paper/90"
+                          >
+                            {item}
+                          </m.li>
+                        ))}
+                      </ul>
+                    </m.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

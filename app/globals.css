@@ -1,42 +1,45 @@
 @import "tailwindcss";
 
 /*
- * Kishor Shahi Thakuri — brand tokens (see BRAND.md)
- * Cool paper · deep ink-navy · one cobalt accent. Light theme is the brand;
- * the ink panel in Contact is the deliberate inversion, not a second theme.
+ * Kishor Shahi Thakuri — v2 "Cinematic" brand tokens (see BRAND.md)
+ * Deep ink-night canvas, electric cobalt, warm amber sparks, paper-white type.
+ * The experience is animation-led: GSAP ScrollTrigger choreography,
+ * Framer Motion springs, Lenis smoothing, react-motion spring ornaments.
  */
 :root {
   --radius: 0.75rem;
 
-  --paper: #f5f6f8;
-  --surface: #ffffff;
-  --ink: #0d1526;
-  --ink-2: #1b2740;
-  --muted-foreground: #556175;
-  --line: #dfe3ec;
-  --cobalt: #1f3ae0;
-  --cobalt-deep: #162bab;
-  --cobalt-tint: #e8ebff;
-  --success: #137a55;
+  --night: #070a13;
+  --night-2: #0c1220;
+  --night-3: #121a2e;
+  --paper: #eef1f8;
+  --muted-foreground: #9aa6bd;
+  --line: rgba(238, 241, 248, 0.12);
+  --cobalt: #4d6bff;
+  --cobalt-deep: #2b44d6;
+  --cobalt-bright: #8fa2ff;
+  --cobalt-tint: rgba(77, 107, 255, 0.14);
+  --amber: #ffb224;
+  --success: #2fce8f;
 
-  /* shadcn-compatible aliases so ui components inherit the brand */
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: var(--surface);
-  --card-foreground: var(--ink);
-  --popover: var(--surface);
-  --popover-foreground: var(--ink);
-  --primary: var(--cobalt);
+  /* shadcn-compatible aliases */
+  --background: var(--night);
+  --foreground: var(--paper);
+  --card: var(--night-2);
+  --card-foreground: var(--paper);
+  --popover: var(--night-2);
+  --popover-foreground: var(--paper);
+  --primary: var(--cobalt-deep);
   --primary-foreground: #ffffff;
-  --secondary: var(--cobalt-tint);
-  --secondary-foreground: var(--ink);
-  --muted: #eceef3;
+  --secondary: var(--night-3);
+  --secondary-foreground: var(--paper);
+  --muted: var(--night-3);
   --accent: var(--cobalt-tint);
-  --accent-foreground: var(--ink);
-  --destructive: #b3261e;
+  --accent-foreground: var(--paper);
+  --destructive: #ff6b5e;
   --border: var(--line);
   --input: var(--line);
-  --ring: var(--cobalt);
+  --ring: var(--cobalt-bright);
 }
 
 @theme inline {
@@ -59,14 +62,14 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-3: var(--night-3);
   --color-paper: var(--paper);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-line: var(--line);
   --color-cobalt: var(--cobalt);
   --color-cobalt-deep: var(--cobalt-deep);
-  --color-cobalt-tint: var(--cobalt-tint);
+  --color-cobalt-bright: var(--cobalt-bright);
+  --color-amber: var(--amber);
   --color-success: var(--success);
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -76,16 +79,16 @@
 
   --font-display: "Bricolage Grotesque Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Motion tokens — one easing family everywhere (BRAND.md) */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
-  --animate-marquee: marquee 32s linear infinite;
+  --animate-spin-slow: spin 16s linear infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
 
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.72); }
   }
 }
 
@@ -96,23 +99,20 @@
 
   html {
     scroll-behavior: smooth;
-    /* Offset anchors below the fixed header */
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
+    background: var(--night);
   }
 
   html.lenis,
   html.lenis body {
     height: auto;
   }
-
   .lenis.lenis-smooth {
     scroll-behavior: auto !important;
   }
-
   .lenis.lenis-smooth [data-lenis-prevent] {
     overscroll-behavior: contain;
   }
-
   .lenis.lenis-stopped {
     overflow: hidden;
   }
@@ -121,6 +121,7 @@
     @apply bg-background font-sans text-foreground antialiased;
     font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -129,41 +130,89 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--cobalt);
+    outline: 2px solid var(--amber);
     outline-offset: 3px;
     border-radius: 4px;
   }
 }
 
 @layer components {
-  /* Fluid display sizes — one scale, clamped between breakpoints (BRAND.md) */
+  /* Fluid display sizes */
   .type-display-1 {
     font-family: var(--font-display);
-    font-size: clamp(2.6rem, 6.2vw + 0.5rem, 5.25rem);
-    line-height: 0.98;
-    letter-spacing: -0.032em;
-    font-weight: 700;
+    font-size: clamp(3.2rem, 10.5vw, 9.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    text-transform: uppercase;
   }
   .type-display-2 {
     font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.4vw + 0.5rem, 3rem);
-    line-height: 1.04;
-    letter-spacing: -0.026em;
-    font-weight: 700;
+    font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.028em;
+    font-weight: 800;
+  }
+  .type-serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: none;
   }
   .type-lead {
-    font-size: clamp(1.0625rem, 0.6vw + 1rem, 1.25rem);
-    line-height: 1.65;
+    font-size: clamp(1.0625rem, 0.6vw + 1rem, 1.3rem);
+    line-height: 1.6;
   }
-  /* Data, not decoration: coordinates, time, metrics only */
   .type-data {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Outlined display type */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(238, 241, 248, 0.55);
+  }
+  .text-outline-cobalt {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(143, 162, 255, 0.65);
+  }
+
+  /* Masked line reveals (GSAP animates the inner span) */
+  .mask-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.13em;
+    margin-bottom: -0.13em;
+  }
+  .mask-line > span {
+    display: block;
+    will-change: transform;
+  }
+
+  /* Film grain — static noise texture, GPU-cheap (background image only) */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Horizontal work track safeguards */
+  .work-track {
+    will-change: transform;
   }
 }
 
+/* Reduced motion: kill CSS animation, hide preloader/cursor, un-pin the
+   horizontal gallery into a plain vertical stack. JS-side, Providers also
+   disables Lenis/GSAP entirely when this preference is set. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -174,5 +223,17 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  [data-preloader],
+  [data-cursor] {
+    display: none !important;
+  }
+  .work-track {
+    flex-direction: column !important;
+    width: auto !important;
+    transform: none !important;
+  }
+  .work-panel {
+    width: 100% !important;
   }
 }
