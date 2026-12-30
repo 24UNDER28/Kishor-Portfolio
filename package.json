@@ -1,0 +1,45 @@
+{
+  "name": "kishor-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "omniroute": "omniroute",
+    "graphify": "graphify",
+    "skills": "skills",
+    "21st": "21st",
+    "shadcn": "shadcn"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "framer-motion": "^15.0.4",
+    "react-motion": "^0.5.2",
+    "ponytail": "^1.0.57",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.4.0",
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^0.544.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5.9.3",
+    "omniroute": "^3.8.56",
+    "@dreamtree-org/graphify": "^1.9.7",
+    "skills": "^1.13.1",
+    "@21st-dev/cli": "^2.0.10",
+    "shadcn": "^4.24.1"
+  }
+}
