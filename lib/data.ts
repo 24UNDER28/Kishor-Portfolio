@@ -32,11 +32,13 @@ export const hero = {
   lines: ["Websites that feel", "premium — and load", "in a blink."],
   sub: "I design and build fast, precise, quietly beautiful web experiences with Next.js, motion and obsessive attention to detail. No bloated templates. No generic card grids. Just craft you can feel in every scroll.",
   // Measured from the production build (see README "Performance, measured").
+  // Numeric values so the hero counters can animate them.
+  // Re-measure after builds (see README) and keep honest.
   stats: [
-    { value: "253 KB", label: "Initial JavaScript, gzipped" },
-    { value: "0", label: "Stock photos or hero videos" },
-    { value: "9 KB", label: "CSS for the whole design system" },
-    { value: "3", label: "Self-hosted fonts, no CDN" },
+    { value: 257, suffix: " KB", label: "Initial JavaScript, gzipped" },
+    { value: 0, suffix: "", label: "Stock photos or hero videos" },
+    { value: 11, suffix: " KB", label: "CSS for the whole design system" },
+    { value: 4, suffix: "", label: "Self-hosted font families" },
   ],
 } as const;
 
@@ -108,6 +110,8 @@ export const projects: Project[] = [
 
 export const about = {
   heading: "Craft over noise.",
+  statement:
+    "I build websites the way films are made — storyboard first, then choreography, then code. Every scroll should feel directed: typeshapes moving with intent, images breathing at their own depth, nothing animated just because it can be.",
   paragraphs: [
     "Most portfolio templates look identical because they are. Mine are built the opposite way: a small brand system, honest copy, and motion that is choreographed once — on load — instead of sprinkled everywhere.",
     "I work with founders, studios and teams who care how their product feels. That means tight budgets for JavaScript, fonts that load instantly, layouts that hold up on a five-year-old Android in Dharan as well as on a Retina MacBook in Berlin.",

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Github, Instagram, Linkedin, Send, Twitter } from "lucide-react";
 import { site, socials } from "@/lib/data";
+import Magnetic from "./Magnetic";
 
 const socialIcons: Record<string, typeof Github> = {
   GitHub: Github,
@@ -14,7 +15,6 @@ const socialIcons: Record<string, typeof Github> = {
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
-
   async function copy() {
     try {
       await navigator.clipboard.writeText(site.email);
@@ -29,17 +29,16 @@ function CopyEmail() {
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2200);
   }
-
   return (
     <div>
       <button
         type="button"
         onClick={copy}
         aria-label={`Copy email address ${site.email}`}
-        className="group inline-flex items-center gap-4 rounded-full border border-white/20 bg-white/5 py-2 pl-6 pr-2 text-left transition-colors hover:border-white/40"
+        className="group inline-flex items-center gap-4 rounded-full border border-white/20 bg-white/5 py-2 pl-6 pr-2 transition-colors hover:border-amber"
       >
-        <span className="font-mono text-sm text-white sm:text-base">{site.email}</span>
-        <span className="relative grid size-10 place-items-center overflow-hidden rounded-full bg-white text-ink">
+        <span className="font-mono text-sm text-paper sm:text-base">{site.email}</span>
+        <span className="relative grid size-10 place-items-center overflow-hidden rounded-full bg-paper text-night">
           <AnimatePresence mode="wait" initial={false}>
             <m.span
               key={copied ? "check" : "copy"}
@@ -54,7 +53,7 @@ function CopyEmail() {
           </AnimatePresence>
         </span>
       </button>
-      <span aria-live="polite" className="block h-5 pt-2 text-sm text-white/60">
+      <span aria-live="polite" className="block h-5 pt-2 text-sm text-muted-foreground">
         {copied ? "Email address copied to clipboard." : ""}
       </span>
     </div>
@@ -72,43 +71,51 @@ export default function Contact() {
     const kind = String(data.get("kind") ?? "Project");
     const message = String(data.get("message") ?? "").trim();
     const subject = encodeURIComponent(`${kind} inquiry — ${name}`);
-    const body = encodeURIComponent(
-      `Hi Kishor,\n\n${message}\n\n— ${name} (${email})`,
-    );
+    const body = encodeURIComponent(`Hi Kishor,\n\n${message}\n\n— ${name} (${email})`);
     setSent(true);
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
   }
 
   const inputCls =
-    "mt-2 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-[15px] text-white placeholder:text-white/35 transition-colors focus:border-white/50 focus:outline-none [color-scheme:dark]";
+    "mt-2 w-full border-b border-white/20 bg-transparent px-1 py-3.5 text-lg text-paper placeholder:text-paper/30 transition-colors focus:border-amber focus:outline-none [color-scheme:dark]";
 
   return (
-    <section id="contact" className="scroll-mt-24 pb-20 lg:pb-28">
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div
-          data-reveal
-          className="grid gap-12 rounded-[2rem] bg-ink p-8 text-white sm:p-12 lg:grid-cols-2 lg:gap-16 lg:p-16"
-        >
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden border-t border-white/10 py-24 lg:py-36" aria-label="Contact">
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/3 size-[36rem] -translate-x-1/2 rounded-full bg-cobalt/15 blur-[140px]" />
+
+      <div className="relative mx-auto w-full max-w-[100rem] px-5 sm:px-8 lg:px-12">
+        <p data-reveal className="type-data text-amber">05 — CONTACT</p>
+
+        <h2 className="type-display-1 mt-8 text-paper">
+          <span className="mask-line"><span data-line-inner>Let&rsquo;s build</span></span>
+          <span className="mask-line">
+            <span data-line-inner>
+              <em className="type-serif-italic text-cobalt-bright">something</em>{" "}
+              <span className="text-outline">loud.</span>
+            </span>
+          </span>
+        </h2>
+
+        <div className="mt-16 grid gap-16 lg:grid-cols-2">
           <div>
-            <h2 className="type-display-2 text-white">Have a project in mind?</h2>
-            <p className="mt-5 max-w-[52ch] leading-7 text-white/70">
-              Tell me what you are building and when it needs to ship. I reply with honest
-              timelines and a fixed scope — no obligation, no sales script.
+            <p data-reveal className="max-w-[52ch] leading-7 text-muted-foreground">
+              Tell me what you&rsquo;re building and when it needs to ship. You&rsquo;ll get
+              honest timelines and a fixed scope — no obligation, no sales script.
             </p>
 
-            <div className="mt-9">
-              <p className="type-data mb-3 text-white/50">Prefer email? Copy the address</p>
+            <div data-reveal className="mt-10">
+              <p className="type-data mb-3 text-muted-foreground">COPY THE ADDRESS</p>
               <CopyEmail />
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex items-center gap-1 text-sm font-medium text-white/70 underline-offset-4 transition-colors hover:text-white hover:underline"
+                className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-paper hover:underline"
               >
                 Or open your mail app
-                <ArrowUpRight size={14} aria-hidden />
+                <ArrowUpRight size={14} aria-hidden className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
 
-            <ul className="mt-10 flex items-center gap-3" aria-label="Social profiles">
+            <ul data-reveal className="mt-10 flex items-center gap-3" aria-label="Social profiles">
               {socials.map((s) => {
                 const Icon = socialIcons[s.label] ?? ArrowUpRight;
                 return (
@@ -117,48 +124,34 @@ export default function Contact() {
                       href={s.href}
                       {...(s.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                       aria-label={s.label}
-                      className="grid size-11 place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-cobalt hover:bg-cobalt hover:text-white"
+                      className="grid size-12 place-items-center rounded-full border border-white/20 text-paper/80 transition-colors hover:border-cobalt hover:bg-cobalt hover:text-white"
                     >
-                      <Icon size={18} aria-hidden />
+                      <Icon size={19} aria-hidden />
                     </a>
                   </li>
                 );
               })}
             </ul>
 
-            <p className="type-data mt-10 text-white/45">
-              Replies within 1–2 business days · {site.location}
+            <p data-reveal className="type-data mt-10 text-muted-foreground">
+              REPLIES WITHIN 1–2 BUSINESS DAYS · {site.location.toUpperCase()}
             </p>
           </div>
 
-          <form onSubmit={onSubmit} className="space-y-5" aria-describedby="form-note">
-            <div className="grid gap-5 sm:grid-cols-2">
+          <form data-reveal onSubmit={onSubmit} className="space-y-7" aria-describedby="form-note">
+            <div className="grid gap-7 sm:grid-cols-2">
               <div>
-                <label htmlFor="cf-name" className="text-sm font-medium text-white/80">
-                  Your name
-                </label>
+                <label htmlFor="cf-name" className="type-data text-muted-foreground">YOUR NAME</label>
                 <input id="cf-name" name="name" required autoComplete="name" placeholder="Jane Shrestha" className={inputCls} />
               </div>
               <div>
-                <label htmlFor="cf-email" className="text-sm font-medium text-white/80">
-                  Email
-                </label>
-                <input
-                  id="cf-email"
-                  name="email"
-                  type="email"
-                  required
-                  autoComplete="email"
-                  placeholder="jane@company.com"
-                  className={inputCls}
-                />
+                <label htmlFor="cf-email" className="type-data text-muted-foreground">EMAIL</label>
+                <input id="cf-email" name="email" type="email" required autoComplete="email" placeholder="jane@company.com" className={inputCls} />
               </div>
             </div>
 
             <div>
-              <label htmlFor="cf-kind" className="text-sm font-medium text-white/80">
-                What do you need?
-              </label>
+              <label htmlFor="cf-kind" className="type-data text-muted-foreground">WHAT DO YOU NEED?</label>
               <select id="cf-kind" name="kind" className={inputCls} defaultValue="Website">
                 <option>Website</option>
                 <option>Landing page</option>
@@ -168,32 +161,34 @@ export default function Contact() {
             </div>
 
             <div>
-              <label htmlFor="cf-message" className="text-sm font-medium text-white/80">
-                About the project
-              </label>
+              <label htmlFor="cf-message" className="type-data text-muted-foreground">ABOUT THE PROJECT</label>
               <textarea
                 id="cf-message"
                 name="message"
                 required
-                rows={4}
-                placeholder="What are you building, who is it for, and when does it need to launch?"
+                rows={3}
+                placeholder="What are you building, who is it for, and when does it launch?"
                 className={`${inputCls} resize-y`}
               />
             </div>
 
-            <button
-              type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-cobalt py-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-cobalt-deep sm:w-auto sm:px-9"
-            >
-              Send inquiry
-              <Send size={16} aria-hidden />
-            </button>
-
-            <p id="form-note" role="status" className="text-sm leading-6 text-white/55">
-              {sent
-                ? "Opening your mail app with everything filled in — just press send there."
-                : "Submitting opens your mail app with the message pre-filled. Nothing is stored on this site."}
-            </p>
+            <div className="flex items-center gap-6">
+              <Magnetic>
+                <button
+                  type="submit"
+                  data-cursor="SEND"
+                  className="inline-flex items-center gap-2 rounded-full bg-amber px-9 py-4 text-sm font-bold text-night transition-colors duration-300 hover:bg-paper"
+                >
+                  Send inquiry
+                  <Send size={16} aria-hidden />
+                </button>
+              </Magnetic>
+              <p id="form-note" role="status" className="max-w-[34ch] text-sm leading-6 text-muted-foreground">
+                {sent
+                  ? "Opening your mail app with everything filled in — just press send there."
+                  : "Submitting opens your mail app, pre-filled. Nothing is stored on this site."}
+              </p>
+            </div>
           </form>
         </div>
       </div>

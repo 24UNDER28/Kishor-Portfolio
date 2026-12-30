@@ -37,14 +37,14 @@ export default function TopoLines({ className = "" }: { className?: string }) {
       <path
         d="M96 520 C210 430 250 470 330 390 C410 310 430 360 500 285 C545 237 575 210 608 168"
         fill="none"
-        stroke="#1f3ae0"
+        stroke="#8fa2ff"
         strokeWidth="2.5"
         strokeDasharray="1 9"
         strokeLinecap="round"
       />
-      <circle cx="96" cy="520" r="6" fill="#1f3ae0" />
-      <circle cx="608" cy="168" r="7" fill="#1f3ae0" />
-      <circle cx="608" cy="168" r="16" fill="none" stroke="#1f3ae0" strokeWidth="1.5" opacity="0.55" />
+      <circle cx="96" cy="520" r="6" fill="#8fa2ff" />
+      <circle cx="608" cy="168" r="7" fill="#8fa2ff" />
+      <circle cx="608" cy="168" r="16" fill="none" stroke="#8fa2ff" strokeWidth="1.5" opacity="0.55" />
     </svg>
   );
 }
