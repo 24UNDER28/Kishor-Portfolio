@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/* shadcn/ui theme tokens (kept for the 21st.dev / shadcn wiring)      */
+/* ------------------------------------------------------------------ */
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -8,116 +11,527 @@
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* ------------------------------------------------------------------ */
+/* Retro-OS phosphor themes                                            */
+/* ------------------------------------------------------------------ */
+.os-root {
+  --font-pixel: "Press Start 2P", monospace;
+  --font-term: "VT323", monospace;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: radial-gradient(ellipse at 50% 26%, #141824 0%, #05060a 72%);
+  color: var(--os-fg);
+  font-family: var(--font-term);
+  font-size: 20px;
+  line-height: 1.35;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
+/* ---- Physical CRT monitor casing (the computer the screen sits in) ---- */
+.monitor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 1080px, calc((100vh - 210px) * 4 / 3));
+}
+.monitor-casing {
+  position: relative;
+  width: 100%;
+  padding: 22px 22px 34px;
+  border-radius: 22px;
+  border: 1px solid #9c9070;
+  background: linear-gradient(180deg, #ece4cf 0%, #d3c8a9 55%, #b7ab89 100%);
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.65),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -8px 18px rgba(0, 0, 0, 0.28);
+}
+.monitor-vents {
+  position: absolute;
+  top: 10px;
+  right: 26px;
+  width: 120px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.28) 0 3px,
+    rgba(255, 255, 255, 0.18) 3px 6px
+  );
+  border-radius: 3px;
+}
+.monitor-brand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #6c6144;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+.monitor-led {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--os-fg);
+  box-shadow: 0 0 8px var(--os-glow);
+  vertical-align: middle;
+}
+.monitor-neck {
+  width: 130px;
+  height: 22px;
+  background: linear-gradient(180deg, #cfc4a6, #a99d7c);
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+.monitor-base {
+  width: 250px;
+  height: 14px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, #d8cfb8, #a99d7c);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
+/* The actual display glass — the OS lives in here */
+.screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 10px solid #1a1712;
+  border-radius: 16px;
+  background: var(--os-bg);
+  color: var(--os-fg);
+  text-shadow: 0 0 7px var(--os-glow);
+  box-shadow:
+    inset 0 0 90px rgba(0, 0, 0, 0.9),
+    inset 0 0 12px #000,
+    0 0 34px var(--os-glow);
+}
+
+.os-root[data-theme="amber"] {
+  --os-bg: #0a0700;
+  --os-panel: #120c00;
+  --os-fg: #ffb000;
+  --os-fg-dim: #8a5a00;
+  --os-glow: rgba(255, 176, 0, 0.55);
+}
+.os-root[data-theme="green"] {
+  --os-bg: #001006;
+  --os-panel: #001a0c;
+  --os-fg: #33ff77;
+  --os-fg-dim: #0f7a3a;
+  --os-glow: rgba(51, 255, 119, 0.5);
+}
+.os-root[data-theme="blue"] {
+  --os-bg: #000814;
+  --os-panel: #001226;
+  --os-fg: #4db2ff;
+  --os-fg-dim: #1b5e8a;
+  --os-glow: rgba(77, 178, 255, 0.5);
+}
+.os-root[data-theme="white"] {
+  --os-bg: #0a0a0a;
+  --os-panel: #141414;
+  --os-fg: #ededed;
+  --os-fg-dim: #6a6a6a;
+  --os-glow: rgba(237, 237, 237, 0.35);
+}
+
+.os-root * {
+  box-sizing: border-box;
+}
+
+.pixel {
+  font-family: var(--font-pixel);
+  text-shadow: none;
+}
+.term {
+  font-family: var(--font-term);
+}
+
+/* CRT glass + scanlines + vignette + flicker */
+.crt-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+.crt-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.28) 3px,
+    rgba(0, 0, 0, 0.28) 4px
+  );
+}
+.crt-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 52%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  animation: crt-flicker 5s infinite steps(60);
+}
+.crt-roll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: crt-roll 8s linear infinite;
+}
+@keyframes crt-roll {
+  0% { top: -20%; }
+  100% { top: 120%; }
+}
+@keyframes crt-flicker {
+  0%, 100% { opacity: 1; }
+  97% { opacity: 1; }
+  98% { opacity: 0.94; }
+  99% { opacity: 1; }
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret::after {
+  content: "▮";
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Desktop */
+.os-desktop {
+  position: absolute;
+  inset: 0 0 40px 0;
+  padding: 14px;
+}
+.os-icons {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px 10px;
+  max-height: 100%;
+}
+.os-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 86px;
+  padding: 8px 4px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  color: inherit;
+}
+.os-icon-glyph {
+  font-size: 30px;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px var(--os-glow));
+}
+.os-icon-label {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  text-align: center;
+  padding: 2px 4px;
+  letter-spacing: 0.5px;
+}
+.os-icon:hover,
+.os-icon:focus-visible {
+  outline: none;
+}
+.os-icon:hover .os-icon-label,
+.os-icon:focus-visible .os-icon-label {
+  background: var(--os-fg);
+  color: var(--os-bg);
+  text-shadow: none;
+}
+
+/* Windows */
+.os-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: var(--os-panel);
+  color: var(--os-fg);
+  border: 2px solid var(--os-fg);
+  box-shadow:
+    0 0 0 1px var(--os-bg),
+    0 0 26px var(--os-glow),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+.os-window.minimized {
+  display: none;
+}
+.os-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  background: var(--os-fg-dim);
+  color: var(--os-bg);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.os-window.focused .os-titlebar {
+  background: var(--os-fg);
+}
+.os-titlebar:active {
+  cursor: grabbing;
+}
+.os-titlebar-title {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: none;
+}
+.os-titlebar-glyph {
+  font-size: 14px;
+}
+.os-win-btns {
+  display: flex;
+  gap: 4px;
+}
+.os-win-btn {
+  width: 18px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  background: var(--os-panel);
+  color: var(--os-fg);
+  border: 1px solid var(--os-bg);
+  cursor: pointer;
+  text-shadow: none;
+}
+.os-win-btn:hover {
+  background: var(--os-bg);
+  color: var(--os-fg);
+}
+.os-window-body {
+  flex: 1;
+  overflow: auto;
+  padding: 14px 16px;
+}
+.os-window-body::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+.os-window-body::-webkit-scrollbar-track {
+  background: var(--os-bg);
+}
+.os-window-body::-webkit-scrollbar-thumb {
+  background: var(--os-fg-dim);
+  border: 2px solid var(--os-bg);
+}
+
+/* Retro controls */
+.os-btn {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  padding: 7px 11px;
+  background: var(--os-panel);
+  color: var(--os-fg);
+  border: 2px solid var(--os-fg);
+  box-shadow: inset 1px 1px 0 var(--os-glow);
+  cursor: pointer;
+  text-shadow: none;
+}
+.os-btn:hover,
+.os-btn:focus-visible {
+  background: var(--os-fg);
+  color: var(--os-bg);
+  outline: none;
+}
+.os-btn.active {
+  background: var(--os-fg);
+  color: var(--os-bg);
+}
+.os-input {
+  width: 100%;
+  background: var(--os-bg);
+  color: var(--os-fg);
+  border: 2px solid var(--os-fg-dim);
+  padding: 8px 10px;
+  font-family: var(--font-term);
+  font-size: 18px;
+  text-shadow: none;
+}
+.os-input:focus {
+  outline: none;
+  border-color: var(--os-fg);
+}
+.os-hr {
+  border: none;
+  border-top: 2px dashed var(--os-fg-dim);
+  margin: 14px 0;
+}
+.os-tag {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  padding: 4px 6px;
+  border: 1px solid var(--os-fg-dim);
+  margin: 0 6px 6px 0;
+}
+.os-link {
+  color: var(--os-fg);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.os-link:hover {
+  background: var(--os-fg);
+  color: var(--os-bg);
+  text-shadow: none;
+}
+
+/* Taskbar */
+.os-taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  background: var(--os-panel);
+  border-top: 2px solid var(--os-fg);
+  z-index: 9000;
+}
+.os-task-btn {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 6px 8px;
+  background: var(--os-panel);
+  color: var(--os-fg);
+  border: 1px solid var(--os-fg-dim);
+  cursor: pointer;
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: none;
+}
+.os-task-btn.active {
+  background: var(--os-fg);
+  color: var(--os-bg);
+}
+.os-clock {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  margin-left: auto;
+  padding: 0 8px;
+  text-shadow: none;
+}
+
+/* Boot screen */
+.os-boot {
+  position: absolute;
+  inset: 0;
+  z-index: 10000;
+  background: var(--os-bg);
+  color: var(--os-fg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8vw;
+  font-family: var(--font-term);
+  font-size: 22px;
+}
+.os-boot-lines {
+  white-space: pre-wrap;
+  max-width: 720px;
+}
+.os-boot-prompt {
+  margin-top: 24px;
+  font-family: var(--font-pixel);
+  font-size: 12px;
+}
+.power-on {
+  animation: power-on 0.5s ease-out;
+}
+@keyframes power-on {
+  0% { transform: scaleY(0.005) scaleX(1); filter: brightness(3); opacity: 0.2; }
+  60% { transform: scaleY(1.02) scaleX(1); opacity: 1; }
+  100% { transform: scaleY(1) scaleX(1); }
+}
+
+/* Placeholder "art" tiles used until real project images exist */
+.os-tile {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--os-fg-dim);
+  background: linear-gradient(135deg, var(--tile-a), var(--tile-b));
+}
+.os-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.25) 1px, transparent 1px);
+  background-size: 12px 12px;
+  opacity: 0.5;
+}
+.os-tile-label {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+  z-index: 1;
+}
+
+@media (max-width: 720px) {
+  .os-root { font-size: 17px; padding: 8px; }
+  .monitor { width: 100%; }
+  .monitor-casing { padding: 12px 12px 24px; border-radius: 16px; }
+  .screen { border-width: 6px; border-radius: 12px; }
+  .os-window {
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+  .os-titlebar { cursor: default; }
 }
