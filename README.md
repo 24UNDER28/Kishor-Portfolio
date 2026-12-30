@@ -1,6 +1,6 @@
-# Kishor Shahi Thakuri — Portfolio (v2 "Cinematic")
+# Kishor Shahi Thakuri — Portfolio (v3 "Daylight")
 
-A dark, animation-led portfolio: preloader curtain, massive kinetic type,
+A pure-white, animation-led portfolio: preloader curtain, massive kinetic type,
 a **pinned horizontal-scroll work gallery**, velocity-reactive marquee,
 scrub-driven text effects and spring-physics interactions throughout —
 on Next.js 16 + TypeScript + Tailwind v4, with a measured performance budget.

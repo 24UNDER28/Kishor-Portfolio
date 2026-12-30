@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-night text-paper">
+      <body className="flex min-h-full flex-col bg-canvas text-ink">
         {/* Without JS: no preloader trap, gallery becomes a vertical stack */}
         <noscript>
           <style>{`
@@ -67,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Cursor />
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[96] focus:rounded-full focus:bg-amber focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-night"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[96] focus:rounded-full focus:bg-amber focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-ink"
           >
             Skip to content
           </a>

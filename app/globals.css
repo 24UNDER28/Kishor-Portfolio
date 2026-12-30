@@ -1,45 +1,55 @@
 @import "tailwindcss";
 
 /*
- * Kishor Shahi Thakuri — v2 "Cinematic" brand tokens (see BRAND.md)
- * Deep ink-night canvas, electric cobalt, warm amber sparks, paper-white type.
+ * Kishor Shahi Thakuri — v3 "Daylight" brand tokens (see BRAND.md)
+ * Pure-white canvas, ink type, electric cobalt, warm amber punctuation.
  * The experience is animation-led: GSAP ScrollTrigger choreography,
  * Framer Motion springs, Lenis smoothing, react-motion spring ornaments.
+ *
+ * The palette is light-only: no color-scheme switch, no dark fallback.
  */
 :root {
   --radius: 0.75rem;
 
-  --night: #070a13;
-  --night-2: #0c1220;
-  --night-3: #121a2e;
-  --paper: #eef1f8;
-  --muted-foreground: #9aa6bd;
-  --line: rgba(238, 241, 248, 0.12);
+  /* Surfaces — the page itself is pure white */
+  --canvas: #ffffff;
+  --surface: #f7f8fb;
+  --surface-2: #eef1f7;
+
+  /* Ink — text, strokes, hairlines */
+  --ink: #0b1120;
+  --ink-muted: #5b6478;
+  --line: rgba(11, 17, 32, 0.13);
+
+  /* Accents */
   --cobalt: #4d6bff;
   --cobalt-deep: #2b44d6;
-  --cobalt-bright: #8fa2ff;
-  --cobalt-tint: rgba(77, 107, 255, 0.14);
+  --cobalt-soft: #eef1ff;
+  --cobalt-tint: rgba(77, 107, 255, 0.09);
   --amber: #ffb224;
-  --success: #2fce8f;
+  --amber-ink: #9a5b00; /* amber dark enough for text on white (≥5:1) */
+  --amber-soft: #fff5e2;
+  --success: #0e8f5f;
 
   /* shadcn-compatible aliases */
-  --background: var(--night);
-  --foreground: var(--paper);
-  --card: var(--night-2);
-  --card-foreground: var(--paper);
-  --popover: var(--night-2);
-  --popover-foreground: var(--paper);
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--canvas);
+  --card-foreground: var(--ink);
+  --popover: var(--canvas);
+  --popover-foreground: var(--ink);
   --primary: var(--cobalt-deep);
   --primary-foreground: #ffffff;
-  --secondary: var(--night-3);
-  --secondary-foreground: var(--paper);
-  --muted: var(--night-3);
-  --accent: var(--cobalt-tint);
-  --accent-foreground: var(--paper);
-  --destructive: #ff6b5e;
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--cobalt-soft);
+  --accent-foreground: var(--cobalt-deep);
+  --destructive: #c8321e;
   --border: var(--line);
   --input: var(--line);
-  --ring: var(--cobalt-bright);
+  --ring: var(--cobalt-deep);
 }
 
 @theme inline {
@@ -62,14 +72,17 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-night: var(--night);
-  --color-night-2: var(--night-2);
-  --color-night-3: var(--night-3);
-  --color-paper: var(--paper);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
   --color-cobalt: var(--cobalt);
   --color-cobalt-deep: var(--cobalt-deep);
-  --color-cobalt-bright: var(--cobalt-bright);
+  --color-cobalt-soft: var(--cobalt-soft);
   --color-amber: var(--amber);
+  --color-amber-ink: var(--amber-ink);
+  --color-amber-soft: var(--amber-soft);
   --color-success: var(--success);
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -98,9 +111,10 @@
   }
 
   html {
+    color-scheme: light;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    background: var(--night);
+    background: var(--canvas);
   }
 
   html.lenis,
@@ -130,7 +144,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--amber);
+    outline: 2px solid var(--amber-ink);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -174,11 +188,11 @@
   /* Outlined display type */
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(238, 241, 248, 0.55);
+    -webkit-text-stroke: 1.5px rgba(11, 17, 32, 0.42);
   }
   .text-outline-cobalt {
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(143, 162, 255, 0.65);
+    -webkit-text-stroke: 1.5px rgba(43, 68, 214, 0.45);
   }
 
   /* Masked line reveals (GSAP animates the inner span) */
@@ -193,14 +207,15 @@
     will-change: transform;
   }
 
-  /* Film grain — static noise texture, GPU-cheap (background image only) */
+  /* Film grain — static noise texture, GPU-cheap (background image only).
+     Toned far down on white: a whisper of paper fibre, not a dirty screen. */
   .grain::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 80;
     pointer-events: none;
-    opacity: 0.05;
+    opacity: 0.028;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 

@@ -16,7 +16,7 @@ function RotatingBadge() {
         </text>
       </svg>
       <span className="absolute inset-0 grid place-items-center">
-        <ArrowDown size={20} className="text-amber" />
+        <ArrowDown size={20} className="text-amber-ink" />
       </span>
     </div>
   );
@@ -31,23 +31,23 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0"
       >
         <div data-mouse-layer="12" className="absolute -right-40 -top-32 h-[38rem] w-[38rem]">
-          <TopoLines className="h-full w-full text-paper opacity-25" />
+          <TopoLines className="h-full w-full text-ink opacity-[0.14]" />
         </div>
         <div
           data-mouse-layer="34"
-          className="absolute right-[12%] top-[6%] size-[26rem] rounded-full bg-cobalt/20 blur-[110px]"
+          className="absolute right-[12%] top-[6%] size-[26rem] rounded-full bg-cobalt/15 blur-[110px]"
         />
-        <div className="absolute -left-32 bottom-[10%] size-80 rounded-full bg-amber/10 blur-[100px]" />
+        <div className="absolute -left-32 bottom-[10%] size-80 rounded-full bg-amber/15 blur-[100px]" />
         <span
           data-mouse-layer="44"
-          className="text-outline absolute -right-6 top-24 hidden select-none font-display text-[24rem] font-extrabold leading-none opacity-25 lg:block"
+          className="text-outline absolute -right-6 top-24 hidden select-none font-display text-[24rem] font-extrabold leading-none opacity-40 lg:block"
         >
           K
         </span>
         {/* Column hairlines */}
         <div className="mx-auto flex h-full max-w-[100rem] justify-between px-5 sm:px-8 lg:px-12">
           {Array.from({ length: 5 }).map((_, i) => (
-            <span key={i} className="h-full w-px bg-white/[0.04]" />
+            <span key={i} className="h-full w-px bg-ink/[0.05]" />
           ))}
         </div>
       </div>
@@ -59,7 +59,7 @@ export default function Hero() {
         <div data-hero-fade className="type-data flex items-center justify-between gap-4 text-muted-foreground">
           <span>FOLIO — VOL. 02 ©2026</span>
           <span className="hidden md:inline">BASED IN {site.location.toUpperCase()} — WORKING WORLDWIDE</span>
-          <span className="flex items-center gap-2 text-paper">
+          <span className="flex items-center gap-2 text-ink">
             <span className="size-2 animate-pulse-dot rounded-full bg-amber" />
             {site.availability.toUpperCase()}
           </span>
@@ -69,7 +69,7 @@ export default function Hero() {
         <h1 className="mt-10 sm:mt-14">
           <span className="sr-only">{site.name} — {site.role}</span>
           <span aria-hidden="true" className="block">
-            <span className="mask-line type-display-1 text-paper">
+            <span className="mask-line type-display-1 text-ink">
               <span data-hero-line-inner>Creative</span>
             </span>
             <span className="mask-line type-display-1 relative">
@@ -77,7 +77,7 @@ export default function Hero() {
                 <span className="text-outline">Developer</span>
                 <span
                   data-mouse-layer="22"
-                  className="type-serif-italic absolute -bottom-2 right-[2%] text-[0.34em] normal-case text-cobalt-bright sm:right-[10%]"
+                  className="type-serif-italic absolute -bottom-2 right-[2%] text-[0.34em] normal-case text-cobalt-deep sm:right-[10%]"
                 >
                   &amp; animator
                 </span>
@@ -86,9 +86,9 @@ export default function Hero() {
           </span>
         </h1>
 
-        <p data-hero-fade className="mt-8 font-display text-xl font-bold tracking-tight text-paper sm:text-2xl">
+        <p data-hero-fade className="mt-8 font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
           {site.name}
-          <span className="text-cobalt-bright">.</span>
+          <span className="text-cobalt-deep">.</span>
           <span className="type-serif-italic ml-3 text-[0.95em] font-normal text-muted-foreground">
             websites with a pulse
           </span>
@@ -101,7 +101,7 @@ export default function Hero() {
               <Magnetic>
                 <a
                   href="#work"
-                  className="inline-flex items-center gap-2 rounded-full bg-cobalt px-8 py-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-cobalt-deep"
+                  className="inline-flex items-center gap-2 rounded-full bg-cobalt-deep px-8 py-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-ink"
                 >
                   See the work
                   <ArrowDown size={16} aria-hidden />
@@ -109,7 +109,7 @@ export default function Hero() {
               </Magnetic>
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-2 rounded-full border border-white/25 px-8 py-4 text-sm font-semibold text-paper transition-colors duration-300 hover:border-amber hover:text-amber"
+                className="group inline-flex items-center gap-2 rounded-full border border-ink/20 px-8 py-4 text-sm font-semibold text-ink transition-colors duration-300 hover:border-amber-ink hover:text-amber-ink"
               >
                 Start a project
                 <ArrowUpRight size={16} aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -119,9 +119,9 @@ export default function Hero() {
 
           <div data-hero-fade className="flex items-end justify-between gap-8 lg:col-span-7 lg:justify-end lg:gap-16">
             <dl className="type-data space-y-2 text-muted-foreground">
-              <div className="flex gap-3"><dt className="w-20 text-white/40">COORD</dt><dd>{site.coordinates}</dd></div>
-              <div className="flex gap-3"><dt className="w-20 text-white/40">ELEV</dt><dd>{site.elevation}</dd></div>
-              <div className="flex gap-3"><dt className="w-20 text-white/40">STACK</dt><dd>GSAP · MOTION · LENIS</dd></div>
+              <div className="flex gap-3"><dt className="w-20 text-ink/60">COORD</dt><dd>{site.coordinates}</dd></div>
+              <div className="flex gap-3"><dt className="w-20 text-ink/60">ELEV</dt><dd>{site.elevation}</dd></div>
+              <div className="flex gap-3"><dt className="w-20 text-ink/60">STACK</dt><dd>GSAP · MOTION · LENIS</dd></div>
             </dl>
             <RotatingBadge />
           </div>
@@ -130,13 +130,13 @@ export default function Hero() {
         {/* Measured stats with animated counters */}
         <dl
           data-hero-fade
-          className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-10 lg:grid-cols-4"
+          className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-ink/10 pt-10 lg:grid-cols-4"
         >
           {hero.stats.map((s) => (
             <div key={s.label}>
-              <dd className="font-display text-4xl font-extrabold tracking-tight text-paper sm:text-5xl">
+              <dd className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
                 <span data-count={s.value}>0</span>
-                <span className="text-cobalt-bright">{s.suffix}</span>
+                <span className="text-cobalt-deep">{s.suffix}</span>
               </dd>
               <dt className="mt-2 max-w-[22ch] text-[13px] leading-snug text-muted-foreground">{s.label}</dt>
             </div>

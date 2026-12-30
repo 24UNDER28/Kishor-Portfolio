@@ -1,29 +1,35 @@
-# Brand Guidelines — Kishor Shahi Thakuri · v2 "Cinematic"
+# Brand Guidelines — Kishor Shahi Thakuri · v3 "Daylight"
 
-> v1 (light editorial) was replaced after review: it read as a $100 template.
-> v2 is animation-led dark cinema — directed scroll, spring physics, massive
-> type — while keeping the performance discipline. Tokens: `app/globals.css`.
+> v1 (light editorial) read as a $100 template, so v2 went dark cinema. v3 keeps
+> v2's animation-led direction but moves the canvas to **pure white**: ink type,
+> cobalt light, amber punctuation. Tokens: `app/globals.css`.
 
 ## Identity in one line
 
-A film set, not a brochure: deep night canvas, electric cobalt light,
-amber sparks, and typography that moves like it means it.
+A printed monograph that moves: pure-white paper, ink typography, cobalt
+light, amber sparks — and choreography that means it.
 
 ## Colour
 
 | Token | Hex | Role |
 |---|---|---|
-| Night | `#070A13` | Page canvas |
-| Night-2 / Night-3 | `#0C1220` / `#121A2E` | Raised panels, marquee strip, stacking cards |
-| Paper | `#EEF1F8` | Primary text on night (~15:1) |
-| Muted | `#9AA6BD` | Secondary text on night (~7:1) |
-| Cobalt | `#4D6BFF` | Electric accent — large type, glows, bars (≥3:1 on night: display only) |
-| Cobalt deep | `#2B44D6` | Button fills (white on it ≈ 7.2:1) |
-| Cobalt bright | `#8FA2FF` | Accent text/links on night (≥4.5:1) |
-| Amber | `#FFB224` | Signal sparks: availability, metrics, progress, focus ring |
-| Success | `#2FCE8F` | Availability dot (header) |
+| Canvas | `#FFFFFF` | Page canvas — pure white, no tint, no dark mode |
+| Surface / Surface-2 | `#F7F8FB` / `#EEF1F7` | Raised panels, marquee strip, mockup chrome |
+| Ink | `#0B1120` | Primary text on white (~18:1) |
+| Ink muted | `#5B6478` | Secondary text on white (~5.9:1) |
+| Line | `rgba(11,17,32,0.13)` | Hairlines, dividers, borders |
+| Cobalt | `#4D6BFF` | Electric accent — large type, marks, progress fills (4.3:1, display only) |
+| Cobalt deep | `#2B44D6` | Accent text/links and button fills (white on it ≈ 7.2:1; on white ≈ 7.2:1) |
+| Cobalt soft | `#EEF1FF` | Tinted panels (principle card, testimonial wash) |
+| Amber | `#FFB224` | Signal sparks: dots, metrics, progress, fills |
+| Amber ink | `#9A5B00` | Amber as *text* on white (≥5.3:1) — focus ring too |
+| Success | `#0E8F5F` | Availability dot (header) |
 
-Rules: cobalt is the light source (glows, gradients on fills), amber is punctuation — never a background field. No rainbow gradients; one gradient family (cobalt→amber) reserved for progress/timeline lines.
+Rules: cobalt is the light source (fills, gradients, glows), amber is
+punctuation — never a background field. Bright amber is never text on white;
+use `amber-ink`. One gradient family (cobalt→amber) reserved for progress and
+timeline lines. Deeper tints stay in large-type and non-text roles; body copy
+never drops below 4.5:1.
 
 ## Typography
 
@@ -34,11 +40,13 @@ Self-hosted via Fontsource — no CDN, browsers fetch only needed subsets.
 | Bricolage Grotesque Variable 800 | Massive uppercase display (`CREATIVE / DEVELOPER`), numbers, panel titles |
 | Inter Variable | Body/UI copy |
 | Instrument Serif italic | The human counterpoint — one italic phrase per headline (`& animator`, `something loud.`, `bars`…) |
-| JetBrains Mono | Data only: coordinates, counters labels, index numbers, email |
+| JetBrains Mono | Data only: coordinates, counter labels, index numbers, email |
 
-Display treatments: filled paper, outlined (`-webkit-text-stroke`, `.text-outline` / `.text-outline-cobalt`), and serif-italic cobalt phrases — always in that hierarchy, never mixed randomly.
+Display treatments: filled ink, outlined (`-webkit-text-stroke`, `.text-outline`
+/ `.text-outline-cobalt`), and serif-italic cobalt-deep phrases — always in that
+hierarchy, never mixed randomly.
 
-## Motion system (the core of v2)
+## Motion system (unchanged from v2 — the core of the brand)
 
 One owner per system; all orchestrated in `components/Providers.tsx`.
 
@@ -67,17 +75,21 @@ by CSS, content visible without JS).
 
 ## Signature motif
 
-Topographic contours (Kathmandu, 1,400 m) in paper/cobalt on night, dashed
-route to summit, giant outlined `K` watermark in hero. The cobalt dot after
-the `K` monogram is the logotype's full stop.
+Topographic contours (Kathmandu, 1,400 m) drawn as ink hairlines on white, a
+cobalt-dashed route to the summit, giant outlined `K` watermark in hero. The
+cobalt dot after the `K` monogram is the logotype's full stop. Project covers
+are generative SVG "paper mockups" — white panels, ink chrome, cobalt data,
+amber sparks — never stock imagery.
 
 ## Accessibility floor
 
-Skip link · landmarks/labelled navs · amber focus ring · keyboard-operable
+Skip link · landmarks/labelled navs · amber-ink focus ring · keyboard-operable
 accordion & menu (Escape closes) · aria-live form/copy feedback · ≥44px
 targets · DOM reading order preserved inside the pinned gallery · touch
 devices get the vertical gallery (no pin, no cursor) · reduced-motion &
-no-JS fallbacks verified in CSS (`<noscript>` style in layout).
+no-JS fallbacks verified in CSS (`<noscript>` style in layout). Contrast is
+checked against white: body ≥4.5:1, hairlines and decorative strokes are
+never the only carrier of meaning.
 
 ## Voice
 

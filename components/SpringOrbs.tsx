@@ -43,7 +43,7 @@ export default function SpringOrbs() {
         >
           {({ x, y, s, o }) => (
             <div
-              className="absolute right-[8%] top-[16%] size-44 rounded-full bg-cobalt/35 blur-2xl sm:size-64"
+              className="absolute right-[8%] top-[16%] size-44 rounded-full bg-cobalt/18 blur-2xl sm:size-64"
               style={{ transform: `translate(${x}px, ${y}px) scale(${s})`, opacity: o }}
             />
           )}
@@ -61,7 +61,7 @@ export default function SpringOrbs() {
         >
           {({ x, y, s, o }) => (
             <div
-              className="absolute bottom-[22%] left-[4%] size-24 rounded-full bg-amber/30 blur-xl sm:size-36"
+              className="absolute bottom-[22%] left-[4%] size-24 rounded-full bg-amber/22 blur-xl sm:size-36"
               style={{ transform: `translate(${x}px, ${y}px) scale(${s})`, opacity: o }}
             />
           )}
@@ -74,7 +74,7 @@ export default function SpringOrbs() {
         >
           {({ r, s }) => (
             <div
-              className="absolute left-[38%] top-[8%] hidden size-28 rounded-full border border-cobalt-bright/40 lg:block"
+              className="absolute left-[38%] top-[8%] hidden size-28 rounded-full border border-cobalt/40 lg:block"
               style={{ transform: `rotate(${r}deg) scale(${s})` }}
             />
           )}

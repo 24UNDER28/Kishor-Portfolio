@@ -169,7 +169,7 @@ export default function Providers({ children }: { children: ReactNode }) {
         gsap.utils.toArray<HTMLElement>("[data-word-fill]").forEach((el) => {
           gsap.fromTo(
             el.querySelectorAll(".wfill"),
-            { opacity: 0.13 },
+            { opacity: 0.16 },
             {
               opacity: 1,
               stagger: 0.06,

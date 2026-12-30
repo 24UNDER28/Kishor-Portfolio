@@ -20,12 +20,12 @@ export default function Capabilities() {
   }, [open]);
 
   return (
-    <section id="capabilities" className="relative scroll-mt-24 overflow-hidden border-t border-white/10 py-24 lg:py-36" aria-label="Capabilities">
+    <section id="capabilities" className="relative scroll-mt-24 overflow-hidden border-t border-ink/10 py-24 lg:py-36" aria-label="Capabilities">
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 size-[30rem] -translate-x-1/2 rounded-full bg-cobalt/10 blur-[130px]" />
       <div className="relative mx-auto w-full max-w-[100rem] px-5 sm:px-8 lg:px-12">
-        <p data-reveal className="type-data text-amber">03 — CAPABILITIES</p>
-        <h2 className="type-display-2 mt-6 text-paper">
-          <span className="mask-line"><span data-line-inner>The full <em className="type-serif-italic text-cobalt-bright">arsenal,</em></span></span>
+        <p data-reveal className="type-data text-amber-ink">03 — CAPABILITIES</p>
+        <h2 className="type-display-2 mt-6 text-ink">
+          <span className="mask-line"><span data-line-inner>The full <em className="type-serif-italic text-cobalt-deep">arsenal,</em></span></span>
           <span className="mask-line"><span data-line-inner>one <span className="text-outline">click</span> deep.</span></span>
         </h2>
         <p data-reveal className="mt-6 max-w-[56ch] leading-7 text-muted-foreground">
@@ -34,11 +34,11 @@ export default function Capabilities() {
           Open a row to see how each layer is actually built.
         </p>
 
-        <div className="mt-14 border-t border-white/10">
+        <div className="mt-14 border-t border-ink/10">
           {capabilities.map((row, i) => {
             const isOpen = open === i;
             return (
-              <div key={row.group} data-reveal className="border-b border-white/10">
+              <div key={row.group} data-reveal className="border-b border-ink/10">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
@@ -47,10 +47,10 @@ export default function Capabilities() {
                   className="group flex w-full items-center justify-between gap-6 py-7 text-left sm:py-9"
                 >
                   <span className="flex items-baseline gap-5 sm:gap-10">
-                    <span className="type-data text-cobalt-bright">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="type-data text-cobalt-deep">{String(i + 1).padStart(2, "0")}</span>
                     <span
                       className={`font-display text-3xl font-extrabold tracking-tight transition-colors duration-300 sm:text-5xl ${
-                        isOpen ? "text-amber" : "text-paper group-hover:text-cobalt-bright"
+                        isOpen ? "text-amber-ink" : "text-ink group-hover:text-cobalt-deep"
                       }`}
                     >
                       {row.group}
@@ -59,7 +59,7 @@ export default function Capabilities() {
                   <m.span
                     animate={{ rotate: isOpen ? 45 : 0 }}
                     transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                    className="grid size-12 shrink-0 place-items-center rounded-full border border-white/20 text-paper"
+                    className="grid size-12 shrink-0 place-items-center rounded-full border border-ink/15 text-ink"
                   >
                     <Plus size={20} aria-hidden />
                   </m.span>
@@ -82,7 +82,7 @@ export default function Capabilities() {
                             initial={{ opacity: 0, y: 14 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.08 + j * 0.05, type: "spring", stiffness: 300, damping: 24 }}
-                            className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-paper/90"
+                            className="rounded-full border border-ink/12 bg-ink/[0.04] px-5 py-2.5 text-sm font-medium text-ink/90"
                           >
                             {item}
                           </m.li>

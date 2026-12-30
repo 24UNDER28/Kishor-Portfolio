@@ -14,7 +14,7 @@ export default function OpenGraphImage() {
           height: "100%",
           display: "flex",
           position: "relative",
-          background: "#f5f6f8",
+          background: "#ffffff",
           overflow: "hidden",
         }}
       >
@@ -40,7 +40,7 @@ export default function OpenGraphImage() {
                 width: 84,
                 height: 84,
                 borderRadius: 22,
-                background: "#0d1526",
+                background: "#0b1120",
                 color: "#fff",
                 display: "flex",
                 alignItems: "center",

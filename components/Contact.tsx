@@ -35,10 +35,10 @@ function CopyEmail() {
         type="button"
         onClick={copy}
         aria-label={`Copy email address ${site.email}`}
-        className="group inline-flex items-center gap-4 rounded-full border border-white/20 bg-white/5 py-2 pl-6 pr-2 transition-colors hover:border-amber"
+        className="group inline-flex items-center gap-4 rounded-full border border-ink/15 bg-ink/[0.04] py-2 pl-6 pr-2 transition-colors hover:border-amber-ink"
       >
-        <span className="font-mono text-sm text-paper sm:text-base">{site.email}</span>
-        <span className="relative grid size-10 place-items-center overflow-hidden rounded-full bg-paper text-night">
+        <span className="font-mono text-sm text-ink sm:text-base">{site.email}</span>
+        <span className="relative grid size-10 place-items-center overflow-hidden rounded-full bg-ink text-white">
           <AnimatePresence mode="wait" initial={false}>
             <m.span
               key={copied ? "check" : "copy"}
@@ -77,20 +77,20 @@ export default function Contact() {
   }
 
   const inputCls =
-    "mt-2 w-full border-b border-white/20 bg-transparent px-1 py-3.5 text-lg text-paper placeholder:text-paper/30 transition-colors focus:border-amber focus:outline-none [color-scheme:dark]";
+    "mt-2 w-full border-b border-ink/15 bg-transparent px-1 py-3.5 text-lg text-ink placeholder:text-ink/45 transition-colors focus:border-amber-ink focus:outline-none [color-scheme:light]";
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden border-t border-white/10 py-24 lg:py-36" aria-label="Contact">
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/3 size-[36rem] -translate-x-1/2 rounded-full bg-cobalt/15 blur-[140px]" />
+    <section id="contact" className="relative scroll-mt-24 overflow-hidden border-t border-ink/10 py-24 lg:py-36" aria-label="Contact">
+      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/3 size-[36rem] -translate-x-1/2 rounded-full bg-cobalt/10 blur-[140px]" />
 
       <div className="relative mx-auto w-full max-w-[100rem] px-5 sm:px-8 lg:px-12">
-        <p data-reveal className="type-data text-amber">05 — CONTACT</p>
+        <p data-reveal className="type-data text-amber-ink">05 — CONTACT</p>
 
-        <h2 className="type-display-1 mt-8 text-paper">
+        <h2 className="type-display-1 mt-8 text-ink">
           <span className="mask-line"><span data-line-inner>Let&rsquo;s build</span></span>
           <span className="mask-line">
             <span data-line-inner>
-              <em className="type-serif-italic text-cobalt-bright">something</em>{" "}
+              <em className="type-serif-italic text-cobalt-deep">something</em>{" "}
               <span className="text-outline">loud.</span>
             </span>
           </span>
@@ -108,7 +108,7 @@ export default function Contact() {
               <CopyEmail />
               <a
                 href={`mailto:${site.email}`}
-                className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-paper hover:underline"
+                className="group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-ink hover:underline"
               >
                 Or open your mail app
                 <ArrowUpRight size={14} aria-hidden className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -124,7 +124,7 @@ export default function Contact() {
                       href={s.href}
                       {...(s.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                       aria-label={s.label}
-                      className="grid size-12 place-items-center rounded-full border border-white/20 text-paper/80 transition-colors hover:border-cobalt hover:bg-cobalt hover:text-white"
+                      className="grid size-12 place-items-center rounded-full border border-ink/15 text-ink/80 transition-colors hover:border-cobalt-deep hover:bg-cobalt-deep hover:text-white"
                     >
                       <Icon size={19} aria-hidden />
                     </a>
@@ -177,7 +177,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   data-cursor="SEND"
-                  className="inline-flex items-center gap-2 rounded-full bg-amber px-9 py-4 text-sm font-bold text-night transition-colors duration-300 hover:bg-paper"
+                  className="inline-flex items-center gap-2 rounded-full bg-amber px-9 py-4 text-sm font-bold text-ink transition-colors duration-300 hover:bg-ink hover:text-white"
                 >
                   Send inquiry
                   <Send size={16} aria-hidden />

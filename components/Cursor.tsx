@@ -62,7 +62,7 @@ export default function Cursor() {
         }}
         transition={{ type: "spring", stiffness: 320, damping: 24, mass: 0.5 }}
         className={`grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full ${
-          label ? "bg-amber text-night" : "border border-paper/70 mix-blend-difference"
+          label ? "bg-amber text-ink" : "border border-ink/60"
         }`}
       >
         {label && <span className="font-mono text-[10px] font-bold tracking-[0.18em]">{label}</span>}
