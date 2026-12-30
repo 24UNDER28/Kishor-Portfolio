@@ -208,6 +208,29 @@
   .work-track {
     will-change: transform;
   }
+
+  /* Preloader fail-safe. The curtain is normally lifted away by GSAP in
+     Providers (~2.3s after hydration: counter → lift → display:none). If
+     client JS ever fails to run or hydrate, this CSS-only fade guarantees
+     the server-rendered full-screen curtain can never blank the page
+     forever. It animates only opacity/visibility — never transform — so
+     it cannot fight the GSAP lift, and in the normal path the curtain is
+     already display:none long before this fires. */
+  [data-preloader] {
+    animation: preloader-failsafe 5s ease-out forwards;
+  }
+}
+
+@keyframes preloader-failsafe {
+  0%,
+  80% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 /* Reduced motion: kill CSS animation, hide preloader/cursor, un-pin the
