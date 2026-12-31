@@ -35,9 +35,13 @@ export default function Hero() {
         </div>
         <div
           data-mouse-layer="34"
+          data-parallax="16"
           className="absolute right-[12%] top-[6%] size-[26rem] rounded-full bg-cobalt/20 blur-[110px]"
         />
-        <div className="absolute -left-32 bottom-[10%] size-80 rounded-full bg-amber/10 blur-[100px]" />
+        <div
+          data-parallax="12"
+          className="absolute -left-32 bottom-[10%] size-80 rounded-full bg-amber/10 blur-[100px]"
+        />
         <span
           data-mouse-layer="44"
           className="text-outline absolute -right-6 top-24 hidden select-none font-display text-[24rem] font-extrabold leading-none opacity-25 lg:block"
@@ -76,7 +80,7 @@ export default function Hero() {
               <span data-hero-line-inner>
                 <span className="text-outline">Developer</span>
                 <span
-                  data-mouse-layer="22"
+                  data-mouse-layer="10"
                   className="type-serif-italic absolute -bottom-2 right-[2%] text-[0.34em] normal-case text-cobalt-bright sm:right-[10%]"
                 >
                   &amp; animator

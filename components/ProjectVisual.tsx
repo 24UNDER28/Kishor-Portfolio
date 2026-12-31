@@ -10,7 +10,7 @@ export default function ProjectVisual({ kind }: { kind: ProjectVisualKind }) {
     <svg
       viewBox="0 0 800 600"
       preserveAspectRatio="xMidYMid slice"
-      className="h-full w-full"
+      className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
       aria-hidden="true"
       focusable="false"
     >

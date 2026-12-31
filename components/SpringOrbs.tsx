@@ -31,13 +31,13 @@ export default function SpringOrbs() {
   return (
     <OrbBoundary>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Cobalt orb — wobbly preset entrance */}
+        {/* Cobalt orb — well-damped spring entrance (settles cleanly) */}
         <Motion
           defaultStyle={{ x: -90, y: 60, s: 0.55, o: 0 }}
           style={{
-            x: spring(0, presets.wobbly),
-            y: spring(0, presets.wobbly),
-            s: spring(1, presets.wobbly),
+            x: spring(0, presets.gentle),
+            y: spring(0, presets.gentle),
+            s: spring(1, { stiffness: 150, damping: 22 }),
             o: spring(1, { stiffness: 90, damping: 22 }),
           }}
         >
@@ -70,7 +70,7 @@ export default function SpringOrbs() {
         {/* Outline ring that springs to a 24° rest angle */}
         <Motion
           defaultStyle={{ r: -140, s: 0.7 }}
-          style={{ r: spring(24, { stiffness: 38, damping: 9 }), s: spring(1, { stiffness: 48, damping: 11 }) }}
+          style={{ r: spring(24, { stiffness: 60, damping: 14 }), s: spring(1, { stiffness: 70, damping: 16 }) }}
         >
           {({ r, s }) => (
             <div

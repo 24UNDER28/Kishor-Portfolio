@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Github, Instagram, Linkedin, Send, Twitter } from "lucide-react";
 import { site, socials } from "@/lib/data";
@@ -15,6 +15,12 @@ const socialIcons: Record<string, typeof Github> = {
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
+  const resetTimer = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (resetTimer.current !== null) window.clearTimeout(resetTimer.current);
+  }, []);
+
   async function copy() {
     try {
       await navigator.clipboard.writeText(site.email);
@@ -27,7 +33,8 @@ function CopyEmail() {
       ta.remove();
     }
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
+    if (resetTimer.current !== null) window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setCopied(false), 2200);
   }
   return (
     <div>

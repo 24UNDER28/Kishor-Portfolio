@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { Plus } from "lucide-react";
 import { capabilities } from "@/lib/data";
@@ -11,12 +11,22 @@ import { capabilities } from "@/lib/data";
  */
 export default function Capabilities() {
   const [open, setOpen] = useState<number | null>(0);
+  const lastRefresh = useRef(0);
 
-  // Accordion height changes shift everything below — let ScrollTrigger
-  // re-measure once the spring settles.
+  // Accordion height changes shift everything below — ScrollTrigger must
+  // re-measure while the height spring runs and once it settles. Throttle
+  // live updates (~12fps) because refresh() is costly with an active pin.
+  function onHeightUpdate() {
+    const now = performance.now();
+    if (now - lastRefresh.current < 80) return;
+    lastRefresh.current = now;
+    window.dispatchEvent(new Event("resize"));
+  }
+
   useEffect(() => {
-    const t = window.setTimeout(() => window.dispatchEvent(new Event("resize")), 500);
-    return () => window.clearTimeout(t);
+    const notify = () => window.dispatchEvent(new Event("portfolio:refresh"));
+    const raf = requestAnimationFrame(notify);
+    return () => cancelAnimationFrame(raf);
   }, [open]);
 
   return (
@@ -72,7 +82,9 @@ export default function Capabilities() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ type: "spring", stiffness: 180, damping: 30, mass: 0.9 }}
+                      transition={{ type: "spring", stiffness: 210, damping: 28, mass: 0.8 }}
+                      onUpdate={onHeightUpdate}
+                      onAnimationComplete={() => window.dispatchEvent(new Event("portfolio:refresh"))}
                       className="overflow-hidden"
                     >
                       <ul className="flex flex-wrap gap-2.5 pb-10 pl-10 sm:pl-[4.5rem]">

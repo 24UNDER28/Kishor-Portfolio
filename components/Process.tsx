@@ -21,8 +21,10 @@ export default function Process() {
               <li key={step.title} className="relative pt-2 lg:pt-10">
                 <span
                   aria-hidden
-                  className="absolute -top-1 left-0 hidden size-3 -translate-y-1/2 rounded-full border-2 border-night bg-amber lg:block"
-                />
+                  className="absolute -top-px left-0 hidden -translate-y-1/2 lg:block"
+                >
+                  <span data-draw-dot className="block size-3 rounded-full border-2 border-night bg-amber" />
+                </span>
                 <p className="text-outline-cobalt font-display text-6xl font-extrabold leading-none">
                   {String(i + 1).padStart(2, "0")}
                 </p>

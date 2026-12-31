@@ -18,11 +18,16 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("lenis-stopped", open);
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    // Remember whether Lenis already stopped scroll (e.g. during the
+    // preloader) so closing the menu never unlocks scroll early.
+    const wasStopped = document.documentElement.classList.contains("lenis-stopped");
+    document.documentElement.classList.add("lenis-stopped");
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
+      if (!wasStopped) document.documentElement.classList.remove("lenis-stopped");
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
@@ -98,7 +103,7 @@ export default function Header() {
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
-            transition={{ type: "spring", stiffness: 260, damping: 28 }}
+            transition={{ type: "spring", stiffness: 280, damping: 30, mass: 0.9 }}
             className="border-t border-white/10 bg-night/95 px-5 pb-8 pt-4 backdrop-blur-md md:hidden"
           >
             <ul className="flex flex-col">
