@@ -3,12 +3,11 @@ import Link from "next/link";
 import Hero from "@/components/Hero";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
-import ProjectCard from "@/components/ProjectCard";
+import WorkCarousel from "@/components/WorkCarousel";
 import ServicesList from "@/components/Services";
 import Testimonials from "@/components/Testimonials";
 import NoteCard from "@/components/NoteCard";
 import FaqAccordion from "@/components/FaqAccordion";
-import Button from "@/components/Button";
 import { closingCta, faqs, notes, projects, site } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -38,12 +37,8 @@ export default function HomePage() {
               </Link>
             }
           />
-          <div className="grid gap-6 md:grid-cols-2 md:gap-8">
-            {featured.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
         </div>
+        <WorkCarousel projects={featured} />
       </section>
 
       <section id="services" aria-labelledby="services-title" className="section scroll-mt-24 border-y border-border bg-surface">

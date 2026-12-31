@@ -291,6 +291,94 @@
   }
 }
 
+/*
+ * Selected-work rail (components/WorkCarousel.tsx)
+ *
+ * A continuous, seamless auto-sliding rail: the track is one translate3d away
+ * from the JS offset, the ends are masked so cards dissolve into the page, and
+ * cards dim slightly as they leave the centre. See
+ * docs/work-carousel-animation.md for the motion spec.
+ */
+.work-carousel {
+  --work-card-w: clamp(272px, 30vw, 396px);
+  --work-gap: 24px;
+  --work-edge: clamp(24px, 6vw, 96px);
+
+  position: relative;
+  overflow: hidden;
+  padding-block: 8px 4px;
+  cursor: grab;
+  /* Let vertical page scroll through on touch, take over horizontals. */
+  touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--work-edge),
+    #000 calc(100% - var(--work-edge)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--work-edge),
+    #000 calc(100% - var(--work-edge)),
+    transparent 100%
+  );
+}
+
+.work-carousel:active {
+  cursor: grabbing;
+}
+
+.work-carousel__track {
+  display: flex;
+  column-gap: var(--work-gap);
+  width: max-content;
+  will-change: transform;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.work-carousel__item {
+  flex: 0 0 var(--work-card-w);
+  width: var(--work-card-w);
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+  .work-carousel {
+    --work-gap: 32px;
+    padding-block: 12px 8px;
+  }
+}
+
+/* Reduced motion: no drift, no scaling — a normal, snapped horizontal list. */
+@media (prefers-reduced-motion: reduce) {
+  .work-carousel {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--work-edge);
+    overscroll-behavior-x: contain;
+    touch-action: auto;
+    cursor: default;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .work-carousel__track {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .work-carousel__item {
+    scroll-snap-align: center;
+    transform: none !important;
+    opacity: 1 !important;
+    will-change: auto;
+  }
+}
+
 /* Hero backdrop: soft brand glow (decorative). */
 .hero-glow {
   background:
