@@ -18,8 +18,13 @@ Growth Marketing Specialist. Warm editorial paper, deep forest accent, calm and 
 
 ## Typography
 
-- Headings: **Fraunces** (variable, self-hosted via `@fontsource-variable/fraunces`).
-- Body and UI: **Inter** (variable, self-hosted via `@fontsource-variable/inter`).
+- Headings: **Funnel Sans** (variable 300–800, self-hosted via `@fontsource-variable/funnel-sans`).
+- Body, descriptions and UI: **Geist Mono Light** (variable 100–900, self-hosted via
+  `@fontsource-variable/geist-mono`). `body` sets `font-weight: 300`; labels,
+  eyebrows and buttons opt up to 500–600.
+- Both are global tokens — `--font-heading` and `--font-body` in `app/globals.css`
+  (`@theme inline` also exposes the `font-heading` utility). Set typefaces there,
+  never per component; `h1`–`h4` inherit the heading token.
 - Eyebrows: 12px, uppercase, 0.14em tracking, accent colour.
 
 ## Spacing and layout
