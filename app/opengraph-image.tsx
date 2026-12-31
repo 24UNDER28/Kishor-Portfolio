@@ -51,7 +51,7 @@ export default function OpenGraphImage() {
             >
               K
             </div>
-            <div style={{ fontSize: 26, color: "#556175", display: "flex" }}>{site.coordinates}</div>
+            <div style={{ fontSize: 26, color: "#556175", display: "flex" }}>{site.role}</div>
           </div>
           <div style={{ marginTop: 44, fontSize: 76, fontWeight: 700, letterSpacing: -2, color: "#0d1526", display: "flex" }}>
             {site.name}

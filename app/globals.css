@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /*
- * Kishor Shahi Thakuri — v2 "Cinematic" brand tokens (see BRAND.md)
- * Deep ink-night canvas, electric cobalt, warm amber sparks, paper-white type.
- * The experience is animation-led: GSAP ScrollTrigger choreography,
- * Framer Motion springs, Lenis smoothing, react-motion spring ornaments.
+ * Animation-layer foundation — brand tokens, Lenis smooth scroll,
+ * preloader fail-safe, and reduced-motion handling.
+ * Installed animation libraries: GSAP (+ScrollTrigger), Framer Motion,
+ * Lenis, react-motion (components/Providers.tsx orchestrates them).
  */
 :root {
   --radius: 0.75rem;
@@ -22,7 +22,6 @@
   --amber: #ffb224;
   --success: #2fce8f;
 
-  /* shadcn-compatible aliases */
   --background: var(--night);
   --foreground: var(--paper);
   --card: var(--night-2);
@@ -119,8 +118,6 @@
 
   body {
     @apply bg-background font-sans text-foreground antialiased;
-    font-feature-settings: "cv11", "ss01";
-    text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
 
@@ -134,92 +131,10 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
-}
 
-@layer components {
-  /* Fluid display sizes */
-  .type-display-1 {
-    font-family: var(--font-display);
-    font-size: clamp(3.2rem, 10.5vw, 9.5rem);
-    line-height: 0.92;
-    letter-spacing: -0.035em;
-    font-weight: 800;
-    text-transform: uppercase;
-  }
-  .type-display-2 {
-    font-family: var(--font-display);
-    font-size: clamp(2.2rem, 5.5vw, 4.5rem);
-    line-height: 1;
-    letter-spacing: -0.028em;
-    font-weight: 800;
-  }
-  .type-serif-italic {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    text-transform: none;
-  }
-  .type-lead {
-    font-size: clamp(1.0625rem, 0.6vw + 1rem, 1.3rem);
-    line-height: 1.6;
-  }
-  .type-data {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Outlined display type */
-  .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(238, 241, 248, 0.55);
-  }
-  .text-outline-cobalt {
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(143, 162, 255, 0.65);
-  }
-
-  /* Masked line reveals (GSAP animates the inner span).
-     Generous vertical bleed keeps italic serif descenders and rotated
-     line entrances from being clipped by the mask. */
-  .mask-line {
-    display: block;
-    overflow: hidden;
-    padding-top: 0.06em;
-    margin-top: -0.06em;
-    padding-bottom: 0.2em;
-    margin-bottom: -0.2em;
-  }
-  .mask-line > span {
-    display: block;
-    will-change: transform;
-  }
-
-  /* Film grain — static noise texture, GPU-cheap (background image only) */
-  .grain::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* Horizontal work track safeguards */
-  .work-track {
-    will-change: transform;
-  }
-
-  /* Preloader fail-safe. The curtain is normally lifted away by GSAP in
-     Providers (~3s after hydration: counter → lift → display:none). If
-     client JS ever fails to run or hydrate, this CSS-only fade guarantees
-     the server-rendered full-screen curtain can never blank the page
-     forever. It animates only opacity/visibility — never transform — so
-     it cannot fight the GSAP lift, and in the normal path the curtain is
-     already display:none long before this fires. */
+  /* Preloader fail-safe: if client JS never runs, the server-rendered
+     curtain still fades away instead of blanking the page. It animates
+     only opacity/visibility so it never fights the GSAP lift. */
   [data-preloader] {
     animation: preloader-failsafe 5s ease-out forwards;
   }
@@ -237,9 +152,8 @@
   }
 }
 
-/* Reduced motion: kill CSS animation, hide preloader/cursor, un-pin the
-   horizontal gallery into a plain vertical stack. JS-side, Providers also
-   disables Lenis/GSAP entirely when this preference is set. */
+/* Reduced motion: kill CSS animation, hide preloader/cursor, un-pin any
+   horizontal gallery. JS-side, Providers disables Lenis/GSAP entirely. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

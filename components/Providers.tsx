@@ -6,35 +6,26 @@ import Lenis from "lenis";
 import gsap from "gsap";
 
 /**
- * The experience engine room — mounted once in the root layout.
+ * Reusable animation engine — the only layer kept when all pages were
+ * removed. Four installed libraries, each where it is strongest:
  *
- * Animation systems, each where it is strongest:
- *  · Preloader counter + curtain (GSAP core) → cues the hero timeline
- *    and dispatches `portfolio:intro` so delayed ornaments spring in
- *    in view, never behind the opaque curtain.
- *  · Lenis — smooth scroll, single rAF shared with GSAP's ticker.
- *  · GSAP hero timeline — masked line reveals with rotation, fades,
- *    and the hero counters (counters live here, not on ScrollTrigger,
- *    so they are never fired behind the preloader).
- *  · GSAP ScrollTrigger (lazy-imported after first paint) — pinned
- *    horizontal work gallery with containerAnimation parallax, velocity-
- *    reactive marquee, word-fill scrub, stacking cards, process line +
- *    synced dots, footer crawl, scroll progress, parallax glows, mouse
- *    layers.
- *  · Framer Motion — component springs (cursor, menu, accordion,
- *    magnetic CTAs) via LazyMotion + domAnimation.
- *  · react-motion — mount-once spring ornaments in the hero
- *    (components/SpringOrbs.tsx), mounted on `portfolio:intro`.
+ *  · GSAP core — preloader curtain + optional hero entrance timeline.
+ *    Dispatches `portfolio:intro` when the curtain lifts so ornaments
+ *    mount in view and Lenis unlocks.
+ *  · GSAP ScrollTrigger (lazy-loaded) — declarative data-attribute
+ *    choreography ready for any new page: [data-reveal],
+ *    [data-reveal-group], [data-line-inner], [data-parallax],
+ *    [data-count], [data-word-fill], [data-stack-card],
+ *    [data-draw-line] / [data-draw-dot], [data-footer-name],
+ *    [data-marquee-track], [data-progress], [data-mouse-layer],
+ *    and an optional pinned horizontal gallery (.work-track in #work).
+ *  · Framer Motion — LazyMotion + domAnimation for springs in
+ *    Cursor.tsx and Magnetic.tsx (and any new components).
+ *  · react-motion — mount-once spring ornaments in
+ *    SpringOrbs.tsx / Orbs.tsx, triggered by `portfolio:intro`.
  *
- * Initial states are set synchronously with core GSAP at hydration —
- * while Lenis is still stopped behind the preloader — so nothing can
- * flash visible and then jump hidden when the ScrollTrigger chunk
- * arrives. ScrollTrigger tweens all use `fromTo` with explicit
- * `immediateRender: false` on scrubbed tweens so they never overwrite
- * an in-progress reveal or the hero state on refresh.
- *
- * prefers-reduced-motion: none of this runs — native scroll, static page,
- * preloader/cursor hidden by CSS, gallery falls back to a vertical stack.
+ * All selectors are guarded so an empty app produces no GSAP warnings.
+ * prefers-reduced-motion disables this engine entirely.
  */
 export default function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
@@ -46,56 +37,39 @@ export default function Providers({ children }: { children: ReactNode }) {
     gsap.ticker.lagSmoothing(0);
     lenis.stop(); // released as the preloader curtain lifts
 
-    /* ─── Synchronous initial states (before the ScrollTrigger chunk) ─── */
-    // Hero: lines tucked safely below their masks, fades transparent.
-    gsap.set("[data-hero-line-inner]", {
-      yPercent: 125,
-      rotation: 2,
-      transformOrigin: "0% 100%",
-    });
-    gsap.set("[data-hero-fade]", { y: 28, autoAlpha: 0 });
-    // Scroll reveals: hidden until their trigger fires. Project-panel
-    // reveals are excluded here — they get containerAnimation triggers
-    // on desktop and vertical triggers on mobile (see below).
-    gsap.set(
-      "[data-reveal]:not(#work [data-reveal]), #work .work-panel:first-child [data-reveal]",
-      { y: 32, autoAlpha: 0 },
-    );
-    gsap.set("[data-reveal-group] > *", { y: 28, autoAlpha: 0 });
-    gsap.set("[data-line-inner]", {
-      yPercent: 125,
-      rotation: 2,
-      transformOrigin: "0% 100%",
-    });
-    gsap.set("[data-word-fill] .wfill", { opacity: 0.22 });
-    gsap.set("[data-draw-line]", { scaleX: 0, transformOrigin: "0% 50%" });
-    gsap.set("[data-draw-dot]", { scale: 0, transformOrigin: "50% 50%" });
-    gsap.set("[data-progress]", { scaleX: 0, transformOrigin: "0% 50%" });
-    gsap.set("[data-work-progress]", { scaleX: 0, transformOrigin: "0% 50%" });
-    gsap.set("[data-footer-name]", { xPercent: 2 });
-    gsap.set("[data-pre-bar]", { scaleX: 0, transformOrigin: "0% 50%" });
+    const select = (selector: string) => gsap.utils.toArray<HTMLElement>(selector);
+    const setIf = (selector: string, vars: gsap.TweenVars) => {
+      const els = select(selector);
+      if (els.length) gsap.set(els, vars);
+      return els;
+    };
 
-    /* ─── Hero entrance (paused until the preloader finishes) ─── */
-    // Counters run here so they count exactly as the stats fade in —
-    // never behind the curtain, never re-triggered by a scroll refresh.
-    const heroCounters = gsap.utils.toArray<HTMLElement>("[data-count]").map((el) => {
+    /* ─── Optional hero entrance (used when a page provides the hooks) ─── */
+    const heroLines = setIf("[data-hero-line-inner]", {
+      yPercent: 125,
+      rotation: 2,
+      transformOrigin: "0% 100%",
+    });
+    const heroFades = setIf("[data-hero-fade]", { y: 28, autoAlpha: 0 });
+    const heroCounters = select("[data-count]").map((el) => {
       const target = Number(el.dataset.count || 0);
+      gsap.set(el, { textContent: 0 });
       return { el, target, obj: { v: 0 } };
     });
-    const heroTl = gsap
-      .timeline({ paused: true, defaults: { ease: "expo.out" } })
-      .to("[data-hero-line-inner]", {
-        yPercent: 0,
-        rotation: 0,
-        duration: 1.25,
-        stagger: 0.12,
-      })
-      .to(
-        "[data-hero-fade]",
+
+    const heroTl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
+    if (heroLines.length) {
+      heroTl.to(heroLines, { yPercent: 0, rotation: 0, duration: 1.25, stagger: 0.12 });
+    }
+    if (heroFades.length) {
+      heroTl.to(
+        heroFades,
         { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.09 },
-        "-=0.8",
-      )
-      .to(
+        heroLines.length ? "-=0.8" : 0,
+      );
+    }
+    if (heroCounters.length) {
+      heroTl.to(
         heroCounters.map(({ obj }) => obj),
         {
           v: (i: number) => heroCounters[i]!.target,
@@ -108,10 +82,23 @@ export default function Providers({ children }: { children: ReactNode }) {
             });
           },
         },
-        "-=0.6",
+        heroFades.length || heroLines.length ? "-=0.6" : 0,
       );
+    }
 
-    /* ─── Preloader: counter → inner fade → curtain lift → hero ─── */
+    /* ─── Initial states for declarative scroll hooks ─── */
+    setIf("[data-reveal]", { y: 32, autoAlpha: 0 });
+    setIf("[data-reveal-group] > *", { y: 28, autoAlpha: 0 });
+    setIf("[data-line-inner]", { yPercent: 125, rotation: 2, transformOrigin: "0% 100%" });
+    setIf("[data-word-fill] .wfill", { opacity: 0.22 });
+    setIf("[data-draw-line]", { scaleX: 0, transformOrigin: "0% 50%" });
+    setIf("[data-draw-dot]", { scale: 0, transformOrigin: "50% 50%" });
+    setIf("[data-progress]", { scaleX: 0, transformOrigin: "0% 50%" });
+    setIf("[data-work-progress]", { scaleX: 0, transformOrigin: "0% 50%" });
+    setIf("[data-footer-name]", { xPercent: 2 });
+    setIf("[data-pre-bar]", { scaleX: 0, transformOrigin: "0% 50%" });
+
+    /* ─── Preloader: counter → inner fade → curtain lift → intro ─── */
     const counter = { v: 0 };
     const counterEl = document.querySelector<HTMLElement>("[data-pre-count]");
     const release = () => {
@@ -131,7 +118,9 @@ export default function Providers({ children }: { children: ReactNode }) {
       .to("[data-pre-inner]", { yPercent: -20, autoAlpha: 0, duration: 0.4, ease: "power2.in" }, "+=0.12")
       .to("[data-preloader]", { yPercent: -100, duration: 0.9, ease: "expo.inOut" }, "-=0.05")
       .call(release)
-      .call(() => heroTl.play(), undefined, "+=0.12")
+      .call(() => {
+        if (heroTl.getChildren().length) heroTl.play();
+      }, undefined, "+=0.12")
       .set("[data-preloader]", { display: "none" });
 
     let cancelled = false;
@@ -153,8 +142,8 @@ export default function Providers({ children }: { children: ReactNode }) {
         const mm = gsap.matchMedia();
         cleanups.push(() => mm.revert());
 
-        /* Generic reveals (vertical page) */
-        gsap.utils.toArray<HTMLElement>("[data-reveal]:not(#work [data-reveal])").forEach((el) => {
+        /* One-shot reveals */
+        select("[data-reveal]").forEach((el) => {
           gsap.to(el, {
             y: 0,
             autoAlpha: 1,
@@ -163,7 +152,7 @@ export default function Providers({ children }: { children: ReactNode }) {
             scrollTrigger: { trigger: el, start: "top 88%", once: true },
           });
         });
-        gsap.utils.toArray<HTMLElement>("[data-reveal-group]").forEach((group) => {
+        select("[data-reveal-group]").forEach((group) => {
           gsap.to(group.children, {
             y: 0,
             autoAlpha: 1,
@@ -173,7 +162,7 @@ export default function Providers({ children }: { children: ReactNode }) {
             scrollTrigger: { trigger: group, start: "top 86%", once: true },
           });
         });
-        gsap.utils.toArray<HTMLElement>("[data-line-inner]").forEach((el) => {
+        select("[data-line-inner]").forEach((el) => {
           gsap.to(el, {
             yPercent: 0,
             rotation: 0,
@@ -183,8 +172,8 @@ export default function Providers({ children }: { children: ReactNode }) {
           });
         });
 
-        /* Parallax glows (decorative blobs drift gently on scroll) */
-        gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+        /* Scrubbed parallax glows */
+        select("[data-parallax]").forEach((el) => {
           const amt = Number(el.dataset.parallax || 10);
           gsap.fromTo(
             el,
@@ -203,8 +192,23 @@ export default function Providers({ children }: { children: ReactNode }) {
           );
         });
 
-        /* Word-fill scrub (About statement) */
-        gsap.utils.toArray<HTMLElement>("[data-word-fill]").forEach((el) => {
+        /* Scroll-triggered counters (for pages other than the hero) */
+        select("[data-count][data-count-scroll]").forEach((el) => {
+          const target = Number(el.dataset.count || 0);
+          const obj = { v: 0 };
+          gsap.to(obj, {
+            v: target,
+            duration: 1.6,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 92%", once: true },
+            onUpdate: () => {
+              el.textContent = String(Math.round(obj.v));
+            },
+          });
+        });
+
+        /* Word-fill scrub */
+        select("[data-word-fill]").forEach((el) => {
           gsap.fromTo(
             el.querySelectorAll(".wfill"),
             { opacity: 0.22 },
@@ -218,8 +222,8 @@ export default function Providers({ children }: { children: ReactNode }) {
           );
         });
 
-        /* Stacking principle cards: previous card settles back cleanly */
-        const cards = gsap.utils.toArray<HTMLElement>("[data-stack-card]");
+        /* Stacking cards */
+        const cards = select("[data-stack-card]");
         cards.forEach((card, i) => {
           if (i === cards.length - 1) return;
           gsap.fromTo(
@@ -241,8 +245,8 @@ export default function Providers({ children }: { children: ReactNode }) {
           );
         });
 
-        /* Process timeline: line draws in lockstep with its 4 dots */
-        gsap.utils.toArray<HTMLElement>("[data-draw-line]").forEach((el) => {
+        /* Drawn line + synced dots */
+        select("[data-draw-line]").forEach((el) => {
           const container = el.parentElement?.parentElement ?? el.parentElement;
           const dots = container?.querySelectorAll<HTMLElement>("[data-draw-dot]");
           const tl = gsap.timeline({
@@ -265,7 +269,7 @@ export default function Providers({ children }: { children: ReactNode }) {
         });
 
         /* Footer name crawl */
-        gsap.utils.toArray<HTMLElement>("[data-footer-name]").forEach((el) => {
+        select("[data-footer-name]").forEach((el) => {
           gsap.fromTo(
             el,
             { xPercent: 2 },
@@ -305,19 +309,19 @@ export default function Providers({ children }: { children: ReactNode }) {
         }
 
         /* Top scroll progress */
-        gsap.fromTo(
-          "[data-progress]",
-          { scaleX: 0 },
-          { scaleX: 1, ease: "none", immediateRender: false, scrollTrigger: { start: 0, end: "max", scrub: 0.3 } },
-        );
+        if (document.querySelector("[data-progress]")) {
+          gsap.fromTo(
+            "[data-progress]",
+            { scaleX: 0 },
+            { scaleX: 1, ease: "none", immediateRender: false, scrollTrigger: { start: 0, end: "max", scrub: 0.3 } },
+          );
+        }
 
-        /* ─── Pinned horizontal work gallery (desktop only) ─── */
+        /* Optional pinned horizontal gallery (desktop only) */
         mm.add("(min-width: 1024px)", () => {
           const trackEl = document.querySelector<HTMLElement>(".work-track");
           const section = document.querySelector<HTMLElement>("#work");
           if (!trackEl || !section) return;
-          // Match the parallax tweens' start value before they first render,
-          // so visuals never snap when a panel slides into view.
           gsap.set("[data-h-inner]", { x: -44 });
           const amount = () => Math.max(0, trackEl.scrollWidth - window.innerWidth);
 
@@ -335,10 +339,7 @@ export default function Providers({ children }: { children: ReactNode }) {
             },
           });
 
-          /* Inner visuals drift against the scroll (containerAnimation) */
-          gsap.utils.toArray<HTMLElement>(".work-panel").forEach((panel) => {
-            const inner = panel.querySelector<HTMLElement>("[data-h-inner]");
-            if (!inner) return;
+          select(".work-panel [data-h-inner]").forEach((inner) => {
             gsap.fromTo(
               inner,
               { x: -44 },
@@ -347,7 +348,7 @@ export default function Providers({ children }: { children: ReactNode }) {
                 ease: "none",
                 immediateRender: false,
                 scrollTrigger: {
-                  trigger: panel,
+                  trigger: inner.closest(".work-panel") ?? inner,
                   containerAnimation: tween,
                   start: "left right",
                   end: "right left",
@@ -357,75 +358,20 @@ export default function Providers({ children }: { children: ReactNode }) {
             );
           });
 
-          /* Intro panel reveals on vertical entry (before pin begins) */
-          const intro = trackEl.querySelector<HTMLElement>(".work-panel");
-          intro?.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+          select("[data-work-progress]").forEach((el) => {
             gsap.fromTo(
               el,
-              { y: 32, autoAlpha: 0 },
+              { scaleX: 0 },
               {
-                y: 0,
-                autoAlpha: 1,
-                duration: 0.9,
-                ease: "expo.out",
-                immediateRender: false,
-                scrollTrigger: { trigger: el, start: "top 88%", once: true },
-              },
-            );
-          });
-
-          /* Project panel visuals reveal as each panel slides into view */
-          gsap.utils.toArray<HTMLElement>(".work-panel:not(:first-child) [data-reveal]").forEach((el) => {
-            gsap.fromTo(
-              el,
-              { y: 36, autoAlpha: 0 },
-              {
-                y: 0,
-                autoAlpha: 1,
-                duration: 0.9,
-                ease: "expo.out",
+                scaleX: 1,
+                ease: "none",
                 immediateRender: false,
                 scrollTrigger: {
-                  trigger: el,
-                  containerAnimation: tween,
-                  start: "left 92%",
-                  once: true,
+                  trigger: section,
+                  start: "top top",
+                  end: () => `+=${amount()}`,
+                  scrub: true,
                 },
-              },
-            );
-          });
-
-          /* Work progress maps directly to the pin's scroll progress */
-          gsap.fromTo(
-            "[data-work-progress]",
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              ease: "none",
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: section,
-                start: "top top",
-                end: () => `+=${amount()}`,
-                scrub: true,
-              },
-            },
-          );
-        });
-
-        /* Work reveals on mobile: plain vertical triggers (stacked) */
-        mm.add("(max-width: 1023px)", () => {
-          gsap.utils.toArray<HTMLElement>("#work [data-reveal]").forEach((el) => {
-            gsap.fromTo(
-              el,
-              { y: 32, autoAlpha: 0 },
-              {
-                y: 0,
-                autoAlpha: 1,
-                duration: 0.9,
-                ease: "expo.out",
-                immediateRender: false,
-                scrollTrigger: { trigger: el, start: "top 88%", once: true },
               },
             );
           });
@@ -433,9 +379,8 @@ export default function Providers({ children }: { children: ReactNode }) {
 
         /* Hero mouse-parallax layers (fine pointers only) */
         if (window.matchMedia("(pointer: fine)").matches) {
-          const hero = document.querySelector<HTMLElement>("#top");
-          const layers = gsap.utils.toArray<HTMLElement>("[data-mouse-layer]");
-          if (hero && layers.length) {
+          const layers = select("[data-mouse-layer]");
+          if (layers.length) {
             const setters = layers.map((el) => ({
               depth: Number(el.dataset.mouseLayer || 16),
               x: gsap.quickTo(el, "x", { duration: 0.7, ease: "power3.out" }),
@@ -450,16 +395,16 @@ export default function Providers({ children }: { children: ReactNode }) {
               });
             };
             const onLeave = () => setters.forEach((s) => { s.x(0); s.y(0); });
-            hero.addEventListener("mousemove", onMove);
-            hero.addEventListener("mouseleave", onLeave);
+            window.addEventListener("mousemove", onMove, { passive: true });
+            document.documentElement.addEventListener("mouseleave", onLeave);
             cleanups.push(() => {
-              hero.removeEventListener("mousemove", onMove);
-              hero.removeEventListener("mouseleave", onLeave);
+              window.removeEventListener("mousemove", onMove);
+              document.documentElement.removeEventListener("mouseleave", onLeave);
             });
           }
         }
 
-        /* Recalculate once webfonts settle, then on initial load */
+        /* Recalculate once webfonts settle and on initial load */
         const refresh = () => ScrollTrigger.refresh();
         document.fonts?.ready.then(() => {
           if (!cancelled) refresh();
