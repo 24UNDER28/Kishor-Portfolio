@@ -291,23 +291,9 @@
   }
 }
 
-/* Hero backdrop: original glow and oversized wordmark (decorative). */
+/* Hero backdrop: soft brand glow (decorative). */
 .hero-glow {
   background:
     radial-gradient(60% 55% at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 70%),
     radial-gradient(40% 40% at 50% 30%, var(--accent-soft) 0%, transparent 75%);
-}
-
-.hero-wordmark {
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: clamp(6rem, 24vw, 18rem);
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-  color: transparent;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 38%, transparent) 0%, transparent 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  user-select: none;
 }
