@@ -4,7 +4,7 @@ These notes describe general portfolio-site patterns and how this project applie
 
 ## Layout
 - Single-column hero with a supporting visual on wide screens; stacks on mobile.
-- Two-column card grid for featured work; three-column grids for services, testimonials and notes.
+- Featured work runs as an edge-to-edge, auto-sliding rail; three-column grids for services, testimonials and notes.
 - Sections separated by full-width bands, with alternating surface tones for rhythm.
 - Content width capped at 1200px with responsive gutters.
 
@@ -19,9 +19,13 @@ These notes describe general portfolio-site patterns and how this project applie
 
 ## Interaction and motion
 - Sections fade and rise 16px on first view (500ms, ease-out).
+- Featured work drifts horizontally forever on a duplicated, offset-wrapped track;
+  hover eases it to a stop, a drag flings and then settles back into the drift, and
+  cards scale/fade toward the edges. Details in `docs/work-carousel-animation.md`.
 - Card images scale to 1.03 on hover or focus.
 - Buttons and accordion transitions run 200ms.
-- Reduced motion removes transforms and fades.
+- Reduced motion removes transforms and fades, and turns the work rail into a
+  static, snapped horizontal list.
 
 ## Typography and colour
 - Serif display headings (Fraunces) over a neutral sans body (Inter).

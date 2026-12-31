@@ -33,7 +33,11 @@ Growth Marketing Specialist. Warm editorial paper, deep forest accent, calm and 
 - Sections: fade + rise 16px, 500ms, ease-out, once on first view (`components/Reveal.tsx`).
 - Card images: scale to 1.03 on hover/focus.
 - Buttons, links and accordion: 200ms transitions.
-- `prefers-reduced-motion`: transforms and fades are removed; durations collapse.
+- Selected work: an infinite auto-sliding rail that drifts at 38px/s, eases to a
+  stop on hover, takes drag/fling momentum, and dissolves at the edges
+  (`components/WorkCarousel.tsx`, spec in `docs/work-carousel-animation.md`).
+- `prefers-reduced-motion`: transforms and fades are removed; durations
+  collapse, and the work rail becomes a static, snapped horizontal list.
 
 ## Imagery
 
