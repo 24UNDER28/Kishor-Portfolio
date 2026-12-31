@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 // Self-hosted via Fontsource: no third-party font requests at runtime.
-import "@fontsource-variable/fraunces/wght.css";
-import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/funnel-sans/wght.css";
+import "@fontsource-variable/geist-mono/wght.css";
 import "./globals.css";
 import { site } from "@/lib/data";
 import Header from "@/components/Header";

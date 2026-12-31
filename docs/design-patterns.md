@@ -28,5 +28,5 @@ These notes describe general portfolio-site patterns and how this project applie
   static, snapped horizontal list.
 
 ## Typography and colour
-- Serif display headings (Fraunces) over a neutral sans body (Inter).
+- Geometric sans display headings (Funnel Sans) over a monospace body in Light (Geist Mono).
 - Tokens defined in `app/globals.css` and documented in `BRAND.md`.
