@@ -1,56 +1,70 @@
-import { ArrowUp } from "lucide-react";
-import { nav, site } from "@/lib/data";
-import LiveClock from "./LiveClock";
-import Year from "./Year";
+import Link from "next/link";
+import { nav, site, socials } from "@/lib/data";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10">
-      <div className="mx-auto w-full max-w-[100rem] px-5 pt-14 sm:px-8 lg:px-12">
-        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-          <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-full border border-white/25 font-display text-base font-extrabold text-paper">
-              K<span className="text-cobalt-bright">.</span>
-            </span>
-            <div className="leading-tight">
-              <p className="text-sm font-semibold tracking-tight text-paper">{site.name}</p>
-              <p className="text-xs text-muted-foreground">© <Year /> All rights reserved.</p>
-            </div>
-          </div>
-
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
-            {nav.map((item) => (
-              <a key={item.href} href={item.href} className="text-sm font-medium text-muted-foreground transition-colors hover:text-paper">
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-5">
-            <LiveClock />
-            <a
-              href="#top"
-              aria-label="Back to top"
-              className="grid size-11 place-items-center rounded-full border border-white/20 text-paper transition-colors hover:border-amber hover:bg-amber hover:text-night"
-            >
-              <ArrowUp size={17} aria-hidden />
-            </a>
-          </div>
+    <footer className="border-t border-border bg-surface">
+      <div className="container-site grid gap-10 py-12 md:grid-cols-12 md:py-16">
+        <div className="md:col-span-5">
+          <p className="font-heading text-2xl font-medium">{site.name}</p>
+          <p className="mt-2 text-sm text-muted">{site.role}</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">{site.description}</p>
         </div>
 
-        <p className="type-data mt-10 border-t border-white/10 pt-6 text-muted-foreground">
-          {site.coordinates} · ELEV. {site.elevation} · BUILT WITH NEXT.JS, GSAP, LENIS &amp; FRAMER MOTION
-        </p>
-      </div>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 md:col-span-4 md:grid-cols-2">
+          <div>
+            <p className="eyebrow mb-4">Pages</p>
+            <ul className="flex flex-col gap-3 text-sm">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-foreground transition-colors duration-200 hover:text-accent">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="eyebrow mb-4">Legal</p>
+            <ul className="flex flex-col gap-3 text-sm">
+              <li>
+                <Link href="/privacy" className="text-foreground transition-colors duration-200 hover:text-accent">
+                  Privacy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="text-foreground transition-colors duration-200 hover:text-accent">
+                  Terms
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </nav>
 
-      {/* Giant crawling name */}
-      <div aria-hidden className="pointer-events-none mt-4 overflow-hidden pb-2">
-        <p
-          data-footer-name
-          className="whitespace-nowrap font-display text-[13.5vw] font-extrabold uppercase leading-[0.85] tracking-tight text-paper/[0.13] will-change-transform"
-        >
-          {site.name} — {site.name} —
-        </p>
+        <div className="md:col-span-3">
+          <p className="eyebrow mb-4">Contact</p>
+          <ul className="flex flex-col gap-3 text-sm">
+            <li className="text-muted">{site.email}</li>
+            <li className="text-muted">Kathmandu, Nepal</li>
+            {socials.map((social) => (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  className="text-foreground transition-colors duration-200 hover:text-accent"
+                >
+                  {social.label}
+                  <span className="sr-only"> (placeholder link)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-border">
+        <div className="container-site flex flex-col gap-2 py-6 text-xs text-muted md:flex-row md:items-center md:justify-between">
+          <p>© {site.name}. All rights reserved.</p>
+          <p>Placeholder content: replace before publishing.</p>
+        </div>
       </div>
     </footer>
   );

@@ -11,11 +11,9 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1", "*.e2b.app"],
   poweredByHeader: false,
   reactStrictMode: true,
-  cacheComponents: true,
-  partialPrefetching: true,
   experimental: {
     // Ship only the exports actually used from the big client libraries.
-    optimizePackageImports: ["framer-motion", "lucide-react"],
+    optimizePackageImports: ["motion", "lucide-react"],
   },
   turbopack: {
     rules: {

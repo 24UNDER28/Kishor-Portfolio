@@ -13,55 +13,45 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          padding: "80px 96px",
+          background: "#FAF7F2",
+          color: "#17211C",
           position: "relative",
-          background: "#f5f6f8",
-          overflow: "hidden",
         }}
       >
-        {[760, 600, 440, 280].map((d) => (
-          <div
-            key={d}
-            style={{
-              position: "absolute",
-              right: -d / 3,
-              top: -d / 3,
-              width: d,
-              height: d,
-              borderRadius: "50%",
-              border: "2px solid rgba(13,21,38,0.16)",
-              display: "flex",
-            }}
-          />
-        ))}
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "72px 88px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            <div
-              style={{
-                width: 84,
-                height: 84,
-                borderRadius: 22,
-                background: "#0d1526",
-                color: "#fff",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 48,
-                fontWeight: 700,
-              }}
-            >
-              K
-            </div>
-            <div style={{ fontSize: 26, color: "#556175", display: "flex" }}>{site.coordinates}</div>
-          </div>
-          <div style={{ marginTop: 44, fontSize: 76, fontWeight: 700, letterSpacing: -2, color: "#0d1526", display: "flex" }}>
-            {site.name}
-          </div>
-          <div style={{ marginTop: 16, fontSize: 34, color: "#1f3ae0", fontWeight: 600, display: "flex" }}>
-            {site.role}
-          </div>
-          <div style={{ marginTop: 28, fontSize: 24, color: "#556175", display: "flex" }}>
-            Premium. Featherweight. Unmistakably crafted.
-          </div>
+        <div
+          style={{
+            position: "absolute",
+            right: -120,
+            top: -120,
+            width: 520,
+            height: 520,
+            borderRadius: "50%",
+            background: "#1F6F50",
+            opacity: 0.92,
+            display: "flex",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            right: 200,
+            bottom: -160,
+            width: 300,
+            height: 300,
+            borderRadius: "50%",
+            background: "#E7F0EA",
+            display: "flex",
+          }}
+        />
+        <div style={{ fontSize: 26, letterSpacing: 4, color: "#1F6F50", display: "flex", textTransform: "uppercase" }}>
+          {site.role}
+        </div>
+        <div style={{ marginTop: 28, fontSize: 96, letterSpacing: -3, display: "flex" }}>{site.name}</div>
+        <div style={{ marginTop: 24, fontSize: 32, color: "#6B746F", maxWidth: 760, display: "flex" }}>
+          {site.tagline}
         </div>
       </div>
     ),
