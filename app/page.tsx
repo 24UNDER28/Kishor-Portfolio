@@ -46,7 +46,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="services-title" className="section border-y border-border bg-surface">
+      <section id="services" aria-labelledby="services-title" className="section scroll-mt-24 border-y border-border bg-surface">
         <div className="container-site">
           <SectionHeading
             id="services-title"
