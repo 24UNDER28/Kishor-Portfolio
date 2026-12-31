@@ -1,192 +1,358 @@
 /**
- * ─────────────────────────────────────────────────────────────────────────────
- *  SINGLE SOURCE OF TRUTH — edit your portfolio content here.
- *  Everything on the page (hero, work, capabilities, contact) reads from
- *  this file. Replace the placeholder projects/links with your real ones.
- * ─────────────────────────────────────────────────────────────────────────────
+ * Single source of truth for all portfolio content.
+ *
+ * CONTENT INTEGRITY
+ * No real clients, testimonials, case-study results, rates or contact details
+ * were supplied. Every item that depends on those is a clearly marked
+ * placeholder (`placeholder: true` / "[... — placeholder]"). Replace the
+ * bracketed text with verified information before publishing.
  */
 
 export const site = {
-  name: "Kishor Shahi Thakuri",
+  name: "Kishor Shahi",
   shortName: "Kishor",
-  role: "Frontend & creative developer",
-  location: "Kathmandu, Nepal",
-  coordinates: "27.7172° N · 85.3240° E",
-  elevation: "1,400 m",
-  email: "hello@kishorthakuri.com", // TODO: replace with your real inbox
-  availability: "Available for new projects",
-  url: "https://kishor-portfolio.vercel.app", // TODO: your production domain
+  role: "Growth Marketing Specialist",
+  /** PLACEHOLDER: replace with your real production domain. */
+  url: "https://kishorshahi.example",
+  /** PLACEHOLDER: replace with your real inbox and configure delivery (see app/actions/contact.ts). */
+  email: "[Email — placeholder]",
+  /** PLACEHOLDER: replace with your real scheduling link. */
+  bookingUrl: "/contact",
+  tagline: "Turn scattered marketing into a growth system you can measure.",
+  description:
+    "Kishor Shahi is a growth marketing specialist helping ambitious teams choose the right channels, close the gaps between them, and make decisions from clear reporting.",
 } as const;
 
 export const nav = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Capabilities", href: "#capabilities" },
-  { label: "Process", href: "#process" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Notes", href: "/notes" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const hero = {
-  intro: "Kishor Shahi Thakuri — developer based in Kathmandu, working worldwide.",
-  // Each line is masked and revealed once on load (GSAP). Keep lines short.
-  lines: ["Websites that feel", "premium — and load", "in a blink."],
-  sub: "I design and build fast, precise, quietly beautiful web experiences with Next.js, motion and obsessive attention to detail. No bloated templates. No generic card grids. Just craft you can feel in every scroll.",
-  // Measured from the production build (see README "Performance, measured").
-  // Numeric values so the hero counters can animate them.
-  // Re-measure after builds (see README) and keep honest.
-  stats: [
-    { value: 257, suffix: " KB", label: "Initial JavaScript, gzipped" },
-    { value: 0, suffix: "", label: "Stock photos or hero videos" },
-    { value: 11, suffix: " KB", label: "CSS for the whole design system" },
-    { value: 4, suffix: "", label: "Self-hosted font families" },
-  ],
+  eyebrow: "Growth marketing specialist",
+  statement: "Turn scattered marketing into a growth system you can measure.",
+  sub: "I help ambitious teams find the channels worth scaling, fix the leaks between them, and build reporting that makes the next decision obvious.",
+  primaryCta: { label: "Book a call", href: "/contact" },
+  secondaryCta: { label: "See selected work", href: "/work" },
+  image: "/images/hero-growth.webp",
+  imageAlt:
+    "Abstract paper still life of layered arches and folded planes in deep forest green, sage and sand on warm cream",
+  caption: "Clear strategy, steady experiments, honest numbers.",
 } as const;
 
-export const marqueeItems = [
-  "Performance-first websites",
-  "Motion design",
-  "Next.js & TypeScript",
-  "Design systems",
-  "Accessible by default",
-  "SEO-ready builds",
-] as const;
-
-/** `visual` selects the generative SVG artwork in components/ProjectVisual.tsx */
-export type ProjectVisualKind = "dashboard" | "commerce" | "trek" | "app";
-
 export interface Project {
+  id: string;
   title: string;
-  client: string;
-  year: string;
+  category: string;
   outcome: string;
-  metric: string;
-  stack: string[];
-  visual: ProjectVisualKind;
-  href?: string; // TODO: add live/case-study URLs when ready
+  scope: string[];
+  image: string;
+  imageAlt: string;
+  placeholder: boolean;
 }
 
+/** PLACEHOLDER: four slots for verified case studies. No client or metric is invented. */
 export const projects: Project[] = [
   {
-    title: "Harborline Analytics",
-    client: "SaaS dashboard",
-    year: "2025",
-    outcome:
-      "A dense analytics product rebuilt as a calm, scannable workspace — live charts, instant filtering, and a design system the team still builds on.",
-    metric: "LCP 0.8s · 98 Lighthouse",
-    stack: ["Next.js", "TypeScript", "GSAP", "Tailwind"],
-    visual: "dashboard",
+    id: "organic-growth",
+    title: "[Project title — placeholder]",
+    category: "Organic growth",
+    outcome: "[Outcome — add the verified change and how it was measured]",
+    scope: ["Search strategy", "Content system", "Reporting"],
+    image: "/images/work-search.webp",
+    imageAlt: "Abstract layered paper ribbons in forest green, sage and sand on cream",
+    placeholder: true,
   },
   {
-    title: "Aurelle Studio",
-    client: "E-commerce, fashion",
-    year: "2025",
-    outcome:
-      "An editorial storefront where the product photography leads and the interface gets out of the way. Checkout rebuilt mobile-first.",
-    metric: "+38% mobile conversion",
-    stack: ["Next.js", "Framer Motion", "shadcn/ui"],
-    visual: "commerce",
+    id: "paid-acquisition",
+    title: "[Project title — placeholder]",
+    category: "Paid acquisition",
+    outcome: "[Outcome — add the verified change and how it was measured]",
+    scope: ["Channel setup", "Creative testing", "Attribution"],
+    image: "/images/work-paid.webp",
+    imageAlt: "Abstract overlapping paper discs and fine concentric lines in forest green and cream",
+    placeholder: true,
   },
   {
-    title: "Himal Routes",
-    client: "Trekking bookings",
-    year: "2024",
-    outcome:
-      "Route planning and booking for treks across Nepal — interactive elevation profiles, offline-friendly pages that work on weak rural connections.",
-    metric: "42 KB avg. page weight",
-    stack: ["Next.js", "Lenis", "SVG", "PWA-ready"],
-    visual: "trek",
+    id: "lifecycle-retention",
+    title: "[Project title — placeholder]",
+    category: "Lifecycle & retention",
+    outcome: "[Outcome — add the verified change and how it was measured]",
+    scope: ["Journey mapping", "Email flows", "Cohort review"],
+    image: "/images/work-lifecycle.webp",
+    imageAlt: "Abstract continuous loop of folded paper bands in forest green and warm cream",
+    placeholder: true,
   },
   {
-    title: "Pulse Finance",
-    client: "Fintech app",
-    year: "2024",
-    outcome:
-      "A personal-finance app with spring-physics micro-interactions and bank-grade clarity. Every state — empty, loading, error — designed, not defaulted.",
-    metric: "4.9★ store rating",
-    stack: ["React", "Framer Motion", "TypeScript"],
-    visual: "app",
+    id: "conversion-optimization",
+    title: "[Project title — placeholder]",
+    category: "Conversion optimization",
+    outcome: "[Outcome — add the verified change and how it was measured]",
+    scope: ["Funnel audit", "Experiment plan", "Measurement"],
+    image: "/images/work-cro.webp",
+    imageAlt: "Abstract modular paper tiles and stepped blocks in forest green and cream",
+    placeholder: true,
   },
 ];
 
-export const about = {
-  heading: "Craft over noise.",
-  statement:
-    "I build websites the way films are made — storyboard first, then choreography, then code. Every scroll should feel directed: typeshapes moving with intent, images breathing at their own depth, nothing animated just because it can be.",
-  paragraphs: [
-    "Most portfolio templates look identical because they are. Mine are built the opposite way: a small brand system, honest copy, and motion that is choreographed once — on load — instead of sprinkled everywhere.",
-    "I work with founders, studios and teams who care how their product feels. That means tight budgets for JavaScript, fonts that load instantly, layouts that hold up on a five-year-old Android in Dharan as well as on a Retina MacBook in Berlin.",
-    "Based in Kathmandu (UTC+5:45), collaborating across time zones — async by default, with calls when they actually help.",
-  ],
-} as const;
+export interface Service {
+  id: string;
+  name: string;
+  description: string;
+  price: string;
+  unit?: string;
+  includes: string[];
+  placeholder: boolean;
+}
 
-export const principles = [
+/** PLACEHOLDER: replace bracketed prices with your real rates. */
+export const services: Service[] = [
   {
-    title: "Performance is a design decision",
-    body: "Speed shapes everything upstream — budgets, fonts, imagery, code splitting. If it doesn't earn its bytes, it doesn't ship.",
+    id: "growth-audit",
+    name: "Growth Audit",
+    description:
+      "A focused review of your funnel, tracking and channels, with a prioritised list of what to fix first.",
+    price: "[Starting price — placeholder]",
+    includes: ["Channel & funnel review", "Measurement check", "Prioritised action plan"],
+    placeholder: true,
   },
   {
-    title: "Motion with purpose",
-    body: "Animation explains, confirms and guides. One orchestrated entrance beats twenty scattered effects. Reduced motion is respected, always.",
+    id: "growth-sprint",
+    name: "Growth Sprint",
+    description:
+      "A fixed-scope engagement to build and test one growth channel end to end, from setup to reporting.",
+    price: "[Starting price — placeholder]",
+    includes: ["One channel, end to end", "Experiment calendar", "Weekly review & readout"],
+    placeholder: true,
   },
   {
-    title: "Accessible by default",
-    body: "Semantic structure, visible focus, real contrast, keyboard paths that work. Accessibility is not a plugin you bolt on at the end.",
+    id: "growth-partner",
+    name: "Fractional Growth Partner",
+    description:
+      "Ongoing strategy, experiments and plain-English reporting as an extension of your team.",
+    price: "[Starting price — placeholder]",
+    unit: "/ month",
+    includes: ["Strategy & prioritisation", "Ongoing testing", "Monthly performance review"],
+    placeholder: true,
   },
-  {
-    title: "Measure, then polish",
-    body: "Every build ships with a budget and a check: Lighthouse, bundle size, real-device scroll. Premium means verified, not vibes.",
-  },
-] as const;
+];
 
-export const capabilities = [
-  {
-    group: "Frontend",
-    items: ["Next.js 16 (App Router)", "React 19", "TypeScript", "Tailwind CSS v4", "shadcn/ui"],
-  },
-  {
-    group: "Motion & interaction",
-    items: ["GSAP + ScrollTrigger", "Framer Motion", "Lenis smooth scroll", "CSS transitions tuned per-use"],
-  },
-  {
-    group: "Performance",
-    items: ["Core Web Vitals budgets", "Self-hosted fonts", "Zero heavy hero media", "Code-splitting & lazy islands"],
-  },
-  {
-    group: "Tooling & workflow",
-    items: ["21st Dev components", "Graphify codebase graph", "Omniroute", "Agent Skills", "Vercel deploys"],
-  },
-] as const;
+export interface Testimonial {
+  id: string;
+  quote: string;
+  name: string;
+  role: string;
+  placeholder: boolean;
+}
 
-export const processSteps = [
+/** PLACEHOLDER: no testimonials are invented. Add verified quotes with permission. */
+export const testimonials: Testimonial[] = [
   {
-    title: "Listen & define",
-    body: "A short conversation, the audience, the one job this site must do. We agree the goal and the constraints before touching pixels.",
+    id: "quote-1",
+    quote: "[Verified client quote — placeholder. Add a real quote with permission before publishing.]",
+    name: "[Client name — placeholder]",
+    role: "[Role & company — placeholder]",
+    placeholder: true,
   },
   {
-    title: "Design the system",
-    body: "Colour, type, spacing and motion tokens first — a small brand system that keeps every screen consistent by construction.",
+    id: "quote-2",
+    quote: "[Verified client quote — placeholder. Add a real quote with permission before publishing.]",
+    name: "[Client name — placeholder]",
+    role: "[Role & company — placeholder]",
+    placeholder: true,
   },
   {
-    title: "Build & animate",
-    body: "Server-rendered, responsive from day one. Choreography is added once the structure is proven, never as decoration afterthought.",
+    id: "quote-3",
+    quote: "[Verified client quote — placeholder. Add a real quote with permission before publishing.]",
+    name: "[Client name — placeholder]",
+    role: "[Role & company — placeholder]",
+    placeholder: true,
   },
-  {
-    title: "Ship & measure",
-    body: "Budget checks, accessibility pass, real-device testing. Then deploy, and watch the numbers that actually matter to visitors.",
-  },
-] as const;
+];
 
-export const testimonial = {
-  quote:
-    "Kishor rebuilt our site and the difference was immediate — clients mention how fast and polished it feels before they even see the work. It simply feels like a different class of website.",
-  name: "Client name", // TODO: real name & company
-  role: "Founder, company name",
+export interface Note {
+  slug: string;
+  title: string;
+  category: string;
+  readTime: string;
+  date: string;
+  excerpt: string;
+  image: string;
+  imageAlt: string;
+  body: { heading?: string; paragraphs: string[]; bullets?: string[] }[];
+}
+
+/** Original educational articles — no client data or invented results. */
+export const notes: Note[] = [
+  {
+    slug: "what-to-measure-before-you-scale",
+    title: "What to measure before you scale a channel",
+    category: "Measurement",
+    readTime: "4 min read",
+    date: "[Publish date — placeholder]",
+    excerpt:
+      "More spend only amplifies what you already understand. Here is the small set of questions to answer before increasing a budget.",
+    image: "/images/note-measurement.webp",
+    imageAlt: "Abstract layered cream paper sheets with a folded forest green corner and fine arcs",
+    body: [
+      {
+        paragraphs: [
+          "Scaling a channel is easy. Knowing what will happen when you do is harder. Before you raise a budget, separate the numbers that describe activity from the numbers that describe progress toward a business goal.",
+          "Clicks, impressions and open rates tell you whether a message is landing. Revenue, qualified enquiries, retention and contribution margin tell you whether the channel is worth more money. You need both, but only the second group justifies scaling.",
+        ],
+      },
+      {
+        heading: "Four questions before you spend more",
+        paragraphs: [
+          "If you cannot answer these plainly, you are buying noise rather than growth:",
+        ],
+        bullets: [
+          "What is the single outcome this channel is responsible for, and where is it recorded?",
+          "What is the baseline, over how many weeks, and what changed during that window?",
+          "How long does it take for a lead to turn into a customer here?",
+          "Which other channel or event could be claiming credit for the same result?",
+        ],
+      },
+      {
+        heading: "Make the next decision obvious",
+        paragraphs: [
+          "Write down the threshold that would make you scale, hold or stop before the test begins. A simple one-page record — hypothesis, baseline, spend, window, decision rule — prevents hindsight from rewriting the story later.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "choose-your-first-two-growth-channels",
+    title: "How to choose your first two growth channels",
+    category: "Strategy",
+    readTime: "5 min read",
+    date: "[Publish date — placeholder]",
+    excerpt:
+      "You do not need every channel. You need a deliberate first pair that matches how your buyers actually find and evaluate you.",
+    image: "/images/note-channels.webp",
+    imageAlt: "Abstract balanced composition of smooth pebble shapes and fine radiating lines in green and sand",
+    body: [
+      {
+        paragraphs: [
+          "Most early growth plans fail by trying to be everywhere at once. A small team spread across five channels rarely learns enough in any of them to make a confident decision.",
+          "Start by describing one specific buyer: what problem sends them looking, where they go to compare options, and who they trust along the way. The channels that match those moments are your shortlist.",
+        ],
+      },
+      {
+        heading: "Pair one demand channel with one capture channel",
+        paragraphs: [
+          "A useful starting pair is one channel that creates or intercepts demand and one that turns that attention into a conversation or a purchase. That might mean search plus a high-clarity landing page, or partnerships plus a considered email follow-up.",
+          "The exact pair depends on your market. What matters is that both are measurable and that one feeds the other rather than competing for the same attention.",
+        ],
+      },
+      {
+        heading: "Give each channel enough room to learn",
+        paragraphs: [
+          "Commit to a defined test window and a small number of changes. Changing the audience, the offer and the landing page in the same week makes it impossible to know what actually moved.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "a-sixty-minute-growth-audit",
+    title: "A simple 60-minute growth audit",
+    category: "Audit",
+    readTime: "4 min read",
+    date: "[Publish date — placeholder]",
+    excerpt:
+      "A practical checklist to find the biggest leaks in your funnel before you commission a single new campaign.",
+    image: "/images/note-audit.webp",
+    imageAlt: "Abstract layered arch cutouts and overlapping matte paper frames in forest green and cream",
+    body: [
+      {
+        paragraphs: [
+          "You do not need a month-long engagement to spot obvious problems. One focused hour, spent in the right order, usually surfaces more than a dashboard full of unread reports.",
+        ],
+      },
+      {
+        heading: "The 60-minute sequence",
+        paragraphs: [],
+        bullets: [
+          "Minutes 0–10: walk the journey yourself as a first-time visitor, on a phone, and write down every moment of doubt.",
+          "Minutes 10–25: check that analytics events fire and that the conversion you care about is defined consistently.",
+          "Minutes 25–40: look at the last 90 days by channel and separate traffic volume from qualified outcomes.",
+          "Minutes 40–55: read ten recent enquiries or lost deals and note the questions that keep repeating.",
+          "Minutes 55–60: write down the single highest-friction point and one test that would relieve it.",
+        ],
+      },
+      {
+        heading: "Turn the audit into a decision",
+        paragraphs: [
+          "An audit is only useful if it ends in a prioritised next step. Pick one change, define how you will know whether it helped, and give it a fair window before moving on to the next item.",
+        ],
+      },
+    ],
+  },
+];
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  placeholder: boolean;
+}
+
+export const faqs: FaqItem[] = [
+  {
+    id: "first-engagement",
+    question: "What does a first engagement look like?",
+    answer:
+      "We start with a short conversation about your goals and constraints, then agree a written scope before any work begins. You get a baseline, a clear plan, and a date for the first review.",
+    placeholder: false,
+  },
+  {
+    id: "cost",
+    question: "How much does it cost?",
+    answer: "[Placeholder: add your real starting prices, payment terms and what each tier includes.]",
+    placeholder: true,
+  },
+  {
+    id: "timeline",
+    question: "How soon will we see results?",
+    answer:
+      "That depends on your baseline, the channel and your sales cycle. I set a measurement window and review checkpoints with you before we start, so you always know what is being tested and when we will evaluate it.",
+    placeholder: false,
+  },
+  {
+    id: "remote",
+    question: "Do you work with remote teams?",
+    answer:
+      "Yes. Discovery, workshops, weekly updates and reporting can all run over video and shared documents, with async written summaries when that suits your team better.",
+    placeholder: false,
+  },
+  {
+    id: "access",
+    question: "What access do you need?",
+    answer:
+      "Read access to analytics, advertising and CRM accounts, plus the website or CMS where changes will be made. One decision-maker who can approve changes quickly keeps experiments moving.",
+    placeholder: false,
+  },
+  {
+    id: "existing-team",
+    question: "Can you work alongside our existing team or agency?",
+    answer:
+      "Yes. I can focus on measurement and strategy, support an in-house team, or coordinate with specialist contractors. We agree responsibilities up front so nothing falls between us.",
+    placeholder: false,
+  },
+];
+
+export const closingCta = {
+  eyebrow: "Next step",
+  heading: "Ready to make your growth decisions with clarity?",
+  body: "Tell me what you are working on and where it feels stuck. We will work out whether a first audit, a focused sprint, or ongoing support makes the most sense.",
+  button: { label: "Book a call", href: "/contact" },
 } as const;
 
 export const socials = [
-  // TODO: replace "#" placeholders with your real profile URLs.
-  { label: "GitHub", href: "https://github.com/24UNDER28" },
+  // PLACEHOLDER: replace "#" with your real profile URLs before publishing.
   { label: "LinkedIn", href: "#" },
-  { label: "X (Twitter)", href: "#" },
-  { label: "Instagram", href: "#" },
+  { label: "X", href: "#" },
+  { label: "GitHub", href: "#" },
 ] as const;
