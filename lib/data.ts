@@ -18,7 +18,7 @@ export const site = {
   email: "[Email — placeholder]",
   /** PLACEHOLDER: replace with your real scheduling link. */
   bookingUrl: "/contact",
-  tagline: "Turn scattered marketing into a growth system you can measure.",
+  tagline: "kishor shahi thakuri",
   description:
     "Kishor Shahi is a growth marketing specialist helping ambitious teams choose the right channels, close the gaps between them, and make decisions from clear reporting.",
 } as const;
@@ -33,7 +33,7 @@ export const nav = [
 
 export const hero = {
   eyebrow: "Growth marketing specialist",
-  statement: "Turn scattered marketing into a growth system you can measure.",
+  statement: "kishor shahi thakuri",
   sub: "I help ambitious teams find the channels worth scaling, fix the leaks between them, and build reporting that makes the next decision obvious.",
   primaryCta: { label: "Book a call", href: "/contact" },
   secondaryCta: { label: "See selected work", href: "/work" },
