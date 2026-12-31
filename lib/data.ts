@@ -34,7 +34,6 @@ export const nav = [
 export const hero = {
   eyebrow: "Growth marketing specialist",
   statement: "kishor shahi thakuri",
-  sub: "I help ambitious teams find the channels worth scaling, fix the leaks between them, and build reporting that makes the next decision obvious.",
   primaryCta: { label: "Book a call", href: "/contact" },
   secondaryCta: { label: "See selected work", href: "/work" },
   image: "/images/hero-growth.webp",
