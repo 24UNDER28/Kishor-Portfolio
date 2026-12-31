@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:rail": "node --experimental-strip-types tests/rail.test.ts",
+    "test:services-stack": "node --experimental-strip-types tests/services-stack.test.ts",
     "omniroute": "omniroute",
     "graphify": "graphify",
     "skills": "skills",

@@ -382,6 +382,35 @@
   }
 }
 
+/*
+ * Services stacked deck (components/Services.tsx)
+ *
+ * The Framer "Stacked Card" auto-slide: the front card drops horizontally
+ * off to the left while the next card scales up from behind it. Motion is
+ * driven by motion/react from JS (see lib/servicesStack.ts); CSS here only
+ * reserves room for the cascade peek and lets vertical touch scrolling pass
+ * through while horizontal drags belong to the front card. See
+ * docs/services-stack-animation.md.
+ */
+.services-stack__stage {
+  /* Room for the back cards' peek + shadow below the front card. */
+  padding-bottom: 28px;
+  touch-action: pan-y;
+}
+
+.services-stack__card {
+  touch-action: pan-y;
+  will-change: transform, opacity;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-stack__card {
+    will-change: auto;
+  }
+}
+
 /* Hero backdrop: soft brand glow (decorative). */
 .hero-glow {
   background:
