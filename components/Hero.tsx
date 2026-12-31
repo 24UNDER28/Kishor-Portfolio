@@ -11,7 +11,7 @@ export default function Hero() {
       <div className="container-site relative text-center">
         <Reveal className="mx-auto max-w-3xl py-12 md:py-20">
           <p className="eyebrow mb-6">{hero.eyebrow}</p>
-          <h1 id="hero-title" className="display-1">
+          <h1 id="hero-title" className="display-1 font-black">
             {hero.statement}
           </h1>
           <p className="lead mx-auto mt-6 max-w-2xl">{hero.sub}</p>

@@ -50,7 +50,7 @@ export default function OpenGraphImage() {
           {site.role}
         </div>
         <div style={{ marginTop: 28, fontSize: 96, letterSpacing: -3, display: "flex" }}>{site.name}</div>
-        <div style={{ marginTop: 24, fontSize: 32, color: "#6B746F", maxWidth: 760, display: "flex" }}>
+        <div style={{ marginTop: 24, fontSize: 32, fontWeight: 900, color: "#6B746F", maxWidth: 760, display: "flex" }}>
           {site.tagline}
         </div>
       </div>
