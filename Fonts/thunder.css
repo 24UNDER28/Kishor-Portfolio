@@ -1,0 +1,137 @@
+/*
+ * Thunder webfonts — consolidated @font-face rules.
+ *
+ * The actual font binaries (.woff2 / .woff / .ttf / .otf) must sit
+ * in this same Fonts/ folder, next to this stylesheet, with exactly
+ * these base filenames. They were NOT part of either upload on
+ * 2027-01-01 (only the per-style .css/.html files were — the chat
+ * attachments appear to drop font binaries), so this file is ready
+ * to use but is not imported by the site yet — importing it before
+ * the binaries exist would break the build.
+ *
+ * HC and LC are separate families here because the original kit
+ * reuses one family name (e.g. 'ThunderBlack') for both variants,
+ * which would make them collide. Weights: Bold 700,
+ * ExtraBold 800, Black 900. Only the .woff2 files are strictly
+ * needed for modern browsers; the other formats are fallbacks.
+ */
+
+@font-face {
+  font-family: "Thunder Bold HC";
+  src:
+    url("./Thunder-BoldHC.woff2") format("woff2"),
+    url("./Thunder-BoldHC.woff") format("woff"),
+    url("./Thunder-BoldHC.ttf") format("truetype"),
+    url("./Thunder-BoldHC.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thunder Bold HC";
+  src:
+    url("./Thunder-BoldHCItalic.woff2") format("woff2"),
+    url("./Thunder-BoldHCItalic.woff") format("woff"),
+    url("./Thunder-BoldHCItalic.ttf") format("truetype"),
+    url("./Thunder-BoldHCItalic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thunder ExtraBold HC";
+  src:
+    url("./Thunder-ExtraBoldHC.woff2") format("woff2"),
+    url("./Thunder-ExtraBoldHC.woff") format("woff"),
+    url("./Thunder-ExtraBoldHC.ttf") format("truetype"),
+    url("./Thunder-ExtraBoldHC.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thunder ExtraBold HC";
+  src:
+    url("./Thunder-ExtraBoldHCItalic.woff2") format("woff2"),
+    url("./Thunder-ExtraBoldHCItalic.woff") format("woff"),
+    url("./Thunder-ExtraBoldHCItalic.ttf") format("truetype"),
+    url("./Thunder-ExtraBoldHCItalic.otf") format("opentype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thunder ExtraBold LC";
+  src:
+    url("./Thunder-ExtraBoldLC.woff2") format("woff2"),
+    url("./Thunder-ExtraBoldLC.woff") format("woff"),
+    url("./Thunder-ExtraBoldLC.ttf") format("truetype"),
+    url("./Thunder-ExtraBoldLC.otf") format("opentype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thunder ExtraBold LC";
+  src:
+    url("./Thunder-ExtraBoldLCItalic.woff2") format("woff2"),
+    url("./Thunder-ExtraBoldLCItalic.woff") format("woff"),
+    url("./Thunder-ExtraBoldLCItalic.ttf") format("truetype"),
+    url("./Thunder-ExtraBoldLCItalic.otf") format("opentype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thunder Black HC";
+  src:
+    url("./Thunder-BlackHC.woff2") format("woff2"),
+    url("./Thunder-BlackHC.woff") format("woff"),
+    url("./Thunder-BlackHC.ttf") format("truetype"),
+    url("./Thunder-BlackHC.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thunder Black HC";
+  src:
+    url("./Thunder-BlackHCItalic.woff2") format("woff2"),
+    url("./Thunder-BlackHCItalic.woff") format("woff"),
+    url("./Thunder-BlackHCItalic.ttf") format("truetype"),
+    url("./Thunder-BlackHCItalic.otf") format("opentype");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thunder Black LC";
+  src:
+    url("./Thunder-BlackLC.woff2") format("woff2"),
+    url("./Thunder-BlackLC.woff") format("woff"),
+    url("./Thunder-BlackLC.ttf") format("truetype"),
+    url("./Thunder-BlackLC.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thunder Black LC";
+  src:
+    url("./Thunder-BlackLCItalic.woff2") format("woff2"),
+    url("./Thunder-BlackLCItalic.woff") format("woff"),
+    url("./Thunder-BlackLCItalic.ttf") format("truetype"),
+    url("./Thunder-BlackLCItalic.otf") format("opentype");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
