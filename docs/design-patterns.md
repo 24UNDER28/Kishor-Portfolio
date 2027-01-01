@@ -22,10 +22,10 @@ These notes describe general portfolio-site patterns and how this project applie
 - The hero name is an all-caps text marquee on a single line along the bottom
   of the hero (6rem above its bottom edge), at double the original display
   size. It loops seamlessly on a duplicated track, pauses on hover, and is
-  static under reduced motion. The hero content (eyebrow, buttons, then the
-  Cal Sans sub-heading) is anchored just above it, so the gap between the
-  buttons and the marquee stays a small fixed amount at any height. See the
-  hero marquee block in `app/globals.css`.
+  static under reduced motion. The hero content (eyebrow, the large Cal Sans
+  sub-heading, then the buttons) is anchored just above it, so the gap
+  between the buttons and the marquee stays a small fixed amount at any
+  height. See the hero marquee block in `app/globals.css`.
 - Featured work drifts horizontally forever on a duplicated, offset-wrapped track;
   hover eases it to a stop, a drag flings and then settles back into the drift, and
   cards scale/fade toward the edges. Details in `docs/work-carousel-animation.md`.
