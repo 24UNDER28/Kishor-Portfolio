@@ -23,11 +23,16 @@ Growth Marketing Specialist. Warm editorial paper, deep forest accent, calm and 
   as `--font-thunder`). Only the weight axis is loaded; the contrast axis
   stays at its LC default. Thunder's spacing is already tight, so headings
   carry no negative letter-spacing.
+- Sub-headings: **Cal Sans** (variable 400–700, full build incl. optical
+  sizing, self-hosted via `@fontsource-variable/cal-sans`). Applies to the
+  supporting line under a heading: the `.lead` intro paragraphs and the
+  `.subheading` hero line.
 - Body, descriptions and UI: **Geist Mono Light** (variable 100–900, self-hosted via
   `@fontsource-variable/geist-mono`). `body` sets `font-weight: 300`; labels,
   eyebrows and buttons opt up to 500–600.
-- Both are global tokens — `--font-heading` and `--font-body` in `app/globals.css`
-  (`@theme inline` also exposes the `font-heading` utility). Set typefaces there,
+- All three are global tokens — `--font-heading`, `--font-subheading` and
+  `--font-body` in `app/globals.css` (`@theme inline` also exposes the
+  `font-heading` / `font-subheading` utilities). Set typefaces there,
   never per component; `h1`–`h4` inherit the heading token.
 - Eyebrows: 12px, uppercase, 0.14em tracking, accent colour.
 

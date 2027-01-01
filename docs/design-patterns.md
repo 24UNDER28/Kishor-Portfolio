@@ -22,7 +22,10 @@ These notes describe general portfolio-site patterns and how this project applie
 - The hero name is an all-caps text marquee on a single line along the bottom
   of the hero (6rem above its bottom edge), at double the original display
   size. It loops seamlessly on a duplicated track, pauses on hover, and is
-  static under reduced motion. See the hero marquee block in `app/globals.css`.
+  static under reduced motion. The hero content (eyebrow, buttons, then the
+  Cal Sans sub-heading) is anchored just above it, so the gap between the
+  buttons and the marquee stays a small fixed amount at any height. See the
+  hero marquee block in `app/globals.css`.
 - Featured work drifts horizontally forever on a duplicated, offset-wrapped track;
   hover eases it to a stop, a drag flings and then settles back into the drift, and
   cards scale/fade toward the edges. Details in `docs/work-carousel-animation.md`.
@@ -32,5 +35,5 @@ These notes describe general portfolio-site patterns and how this project applie
   static, snapped horizontal list.
 
 ## Typography and colour
-- Thunder display headings over a monospace body in Light (Geist Mono). Thunder is loaded as a variable font (wght 100–900, LC contrast) via `next/font/local` and mapped to the single `--font-heading` token, so every `h1`–`h4` and `font-heading` utility follows it.
+- Thunder display headings over a monospace body in Light (Geist Mono). Thunder is loaded as a variable font (wght 100–900, LC contrast) via `next/font/local` and mapped to the single `--font-heading` token, so every `h1`–`h4` and `font-heading` utility follows it. Sub-headings (the `.lead` intros and the hero sub-heading line) use Cal Sans via the `--font-subheading` token.
 - Tokens defined in `app/globals.css` and documented in `BRAND.md`.

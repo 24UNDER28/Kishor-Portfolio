@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 // Self-hosted: no third-party font requests at runtime. Headings use the
-// uploaded Thunder variable font (see Fonts/); body uses Fontsource Geist Mono.
+// uploaded Thunder variable font (see Fonts/); sub-headings use Cal Sans
+// and body uses Geist Mono, both self-hosted via Fontsource.
+import "@fontsource-variable/cal-sans/full.css";
 import "@fontsource-variable/geist-mono/wght.css";
 import "./globals.css";
 import { site } from "@/lib/data";

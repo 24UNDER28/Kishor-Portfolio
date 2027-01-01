@@ -33,6 +33,7 @@ export const nav = [
 
 export const hero = {
   eyebrow: "Growth marketing specialist",
+  subheading: "I engineer demand, acquisition, retention & revenue growth.",
   statement: "KISHOR SHAHI THAKURI",
   primaryCta: { label: "Book a call", href: "/contact" },
   secondaryCta: { label: "See selected work", href: "/work" },

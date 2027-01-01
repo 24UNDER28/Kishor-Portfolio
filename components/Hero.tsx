@@ -22,6 +22,9 @@ export default function Hero() {
               {hero.secondaryCta.label}
             </Button>
           </div>
+          <p className="subheading mx-auto mt-6 max-w-3xl font-semibold text-foreground xs:text-2xl md:mt-8 md:text-3xl 3xl:text-4xl">
+            {hero.subheading}
+          </p>
         </Reveal>
       </div>
 
