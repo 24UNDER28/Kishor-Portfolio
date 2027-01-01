@@ -28,7 +28,7 @@ const steps = [
 export default function ServicesPage() {
   return (
     <>
-      <section className="section pt-16 md:pt-24">
+      <section className="page-hero">
         <div className="container-site">
           <Reveal className="max-w-3xl">
             <p className="eyebrow mb-4">Services</p>
@@ -38,9 +38,12 @@ export default function ServicesPage() {
               which fits? Book a call and we will work it out.
             </p>
           </Reveal>
-          <div className="mt-16">
-            <ServicesList />
-          </div>
+        </div>
+      </section>
+
+      <section aria-label="Service offers" className="section pt-10 md:pt-16">
+        <div className="container-site">
+          <ServicesList />
         </div>
       </section>
 
@@ -50,9 +53,16 @@ export default function ServicesPage() {
             <p className="eyebrow mb-4">How it works</p>
             <h2 className="display-2">From first call to first readout</h2>
           </Reveal>
-          <ol className="grid gap-6 md:grid-cols-3">
+          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {steps.map((step, index) => (
-              <Reveal as="li" key={step.title} delay={index * 0.06} className="card p-6 md:p-8">
+              <Reveal
+                as="li"
+                key={step.title}
+                delay={index * 0.06}
+                className={`card p-6 md:p-8 3xl:p-10 ${
+                  index === steps.length - 1 ? "sm:max-lg:col-span-2" : ""
+                }`}
+              >
                 <p className="eyebrow">Step {index + 1}</p>
                 <h3 className="mt-4 text-2xl">{step.title}</h3>
                 <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">{step.body}</p>

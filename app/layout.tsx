@@ -37,12 +37,15 @@ export const viewport: Viewport = {
   themeColor: "#FAF7F2",
   width: "device-width",
   initialScale: 1,
+  // Let the design run edge-to-edge on notched phones; gutters in
+  // globals.css (.container-site) keep content clear of the notch.
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col bg-background text-foreground">
+      <body className="flex min-h-svh flex-col bg-background text-foreground">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"

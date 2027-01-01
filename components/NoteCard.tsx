@@ -11,11 +11,11 @@ export default function NoteCard({ note }: { note: Note }) {
             src={note.image}
             alt={note.imageAlt}
             fill
-            sizes="(min-width: 768px) 33vw, 100vw"
+            sizes="(min-width: 2560px) 520px, (min-width: 1920px) 440px, (min-width: 1536px) 400px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
           />
         </div>
-        <div className="flex flex-1 flex-col gap-3 p-6 md:p-8">
+        <div className="flex flex-1 flex-col gap-3 p-5 xs:p-6 md:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
             {note.category} · {note.readTime}
           </p>

@@ -67,7 +67,7 @@ export default function ContactForm() {
   const errorCount = Object.keys(errors).length;
 
   return (
-    <form noValidate onSubmit={onSubmit} onFocus={onFocus} aria-labelledby={`${id}-title`} className="card p-6 md:p-10">
+    <form noValidate onSubmit={onSubmit} onFocus={onFocus} aria-labelledby={`${id}-title`} className="card p-5 xs:p-6 md:p-10 3xl:p-12">
       <h2 id={`${id}-title`} className="sr-only">
         Contact form
       </h2>
@@ -83,7 +83,7 @@ export default function ContactForm() {
         </div>
       ) : null}
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <Field
           id={fieldId("name")}
           name="name"
@@ -101,7 +101,7 @@ export default function ContactForm() {
           error={errors.email}
           required
         />
-        <div className="md:col-span-2">
+        <div className="sm:col-span-2">
           <Field
             id={fieldId("company")}
             name="company"
@@ -109,7 +109,7 @@ export default function ContactForm() {
             autoComplete="organization"
           />
         </div>
-        <div className="md:col-span-2">
+        <div className="sm:col-span-2">
           <label htmlFor={fieldId("message")} className="mb-2 block text-sm font-semibold">
             Project details <span className="text-error" aria-hidden="true">*</span>
           </label>
@@ -136,7 +136,7 @@ export default function ContactForm() {
           <input id={fieldId("website")} name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
 
-        <div className="md:col-span-2">
+        <div className="sm:col-span-2">
           <div className="flex items-start gap-3">
             <input
               id={fieldId("consent")}

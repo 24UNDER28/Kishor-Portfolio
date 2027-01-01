@@ -38,23 +38,23 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="container-site flex h-20 items-center justify-between gap-4">
+      <div className="container-site flex h-16 items-center justify-between gap-4 sm:h-20">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 text-lg font-semibold tracking-tight text-foreground"
+          className="group inline-flex min-w-0 items-center gap-2 sm:gap-2.5 text-lg font-semibold tracking-tight text-foreground"
           aria-label={`${site.name} — home`}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent font-heading text-base font-semibold text-white transition-colors duration-200 group-hover:bg-accent-hover">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent font-heading text-sm font-semibold text-white transition-colors duration-200 group-hover:bg-accent-hover sm:h-9 sm:w-9 sm:text-base">
             K
           </span>
-          <span className="font-heading text-xl font-medium">{site.shortName} Shahi</span>
+          <span className="truncate font-heading text-lg font-medium sm:text-xl">{site.shortName} Shahi</span>
           <span
             aria-hidden="true"
             className="h-1.5 w-1.5 rounded-full bg-accent"
           />
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex xl:gap-10">
           {nav.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -73,7 +73,7 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <Link href={site.bookingUrl} className="btn btn-primary min-h-11 px-6 py-2.5 text-sm">
             Book a call
           </Link>
@@ -86,7 +86,7 @@ export default function Header() {
           aria-expanded={open}
           aria-controls="mobile-navigation"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground transition-colors duration-200 hover:border-accent hover:text-accent md:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-colors duration-200 hover:border-accent hover:text-accent lg:hidden"
         >
           {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
@@ -101,7 +101,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={reduced ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: reduced ? 0 : 0.2, ease: "easeOut" }}
-            className="border-t border-border bg-background md:hidden"
+            className="border-t border-border bg-background lg:hidden"
           >
             <nav aria-label="Mobile" className="container-site flex flex-col py-6">
               {nav.map((item) => {
