@@ -33,7 +33,7 @@ export const nav = [
 
 export const hero = {
   eyebrow: "Growth marketing specialist",
-  statement: "kishor shahi thakuri",
+  statement: "KISHOR SHAHI THAKURI",
   primaryCta: { label: "Book a call", href: "/contact" },
   secondaryCta: { label: "See selected work", href: "/work" },
   image: "/images/hero-growth.webp",

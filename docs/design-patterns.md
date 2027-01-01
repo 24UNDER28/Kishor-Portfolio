@@ -19,6 +19,10 @@ These notes describe general portfolio-site patterns and how this project applie
 
 ## Interaction and motion
 - Sections fade and rise 16px on first view (500ms, ease-out).
+- The hero name is an all-caps text marquee on a single line along the bottom
+  of the hero (6rem above its bottom edge), at double the original display
+  size. It loops seamlessly on a duplicated track, pauses on hover, and is
+  static under reduced motion. See the hero marquee block in `app/globals.css`.
 - Featured work drifts horizontally forever on a duplicated, offset-wrapped track;
   hover eases it to a stop, a drag flings and then settles back into the drift, and
   cards scale/fade toward the edges. Details in `docs/work-carousel-animation.md`.
