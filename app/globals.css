@@ -3,7 +3,8 @@
 /*
  * Kishor Shahi — Growth Marketing Specialist
  * Design tokens (see BRAND.md). Warm editorial paper, deep forest accent,
- * 8px spacing scale, 1200px container.
+ * 8px spacing scale, fluid container (1200px base, scaling up on large
+ * monitors / TVs — see the breakpoint scale below).
  */
 :root {
   --background: #faf7f2;
@@ -28,8 +29,54 @@
   --space-15: 120px;
 
   --container: 1200px;
+  --header-h: 5rem;
   --radius-card: 20px;
   --radius-control: 999px;
+}
+
+/*
+ * Responsive scale — CSS px width, not physical inches. A 5in phone reports
+ * ~320–430 CSS px wide; a 100in 4K TV reports 1920 CSS px at 200% browser
+ * scaling or 3840 CSS px at 100%. Covering every width below therefore
+ * covers every diagonal:
+ *   xs 480 · sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536
+ *   3xl 1920 (Full-HD monitor/TV) · 4xl 2560 (QHD/ultrawide)
+ *   5xl 3840 (4K monitor/TV, 100in class)
+ * Tailwind's sm/md/lg/xl/2xl defaults are kept; xs/3xl/4xl/5xl are added so
+ * components can use e.g. `xs:` / `3xl:` variants.
+ */
+@theme {
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 120rem;
+  --breakpoint-4xl: 160rem;
+  --breakpoint-5xl: 240rem;
+}
+
+/* The content column widens in steps on large displays instead of sitting
+ * in a small 1200px island on a 2560px+ screen. Reading measures (legal /
+ * article pages) cap themselves with max-w-3xl and are unaffected. */
+@media (min-width: 1536px) {
+  :root {
+    --container: 1344px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --container: 1440px;
+  }
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --container: 1680px;
+  }
+}
+
+@media (min-width: 3840px) {
+  :root {
+    --container: 1920px;
+  }
 }
 
 @theme inline {
@@ -56,6 +103,8 @@
     scroll-behavior: smooth;
     background-color: var(--background);
     color: var(--foreground);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -68,6 +117,21 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
+  }
+
+  /* Body copy grows a touch on distance-viewed large displays. rem-based
+   * component sizes are unaffected (root size is unchanged). Placed after
+   * the base body rule so it actually wins at these widths. */
+  @media (min-width: 1920px) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
+  @media (min-width: 2560px) {
+    body {
+      font-size: 1.125rem;
+    }
   }
 
   h1,
@@ -103,7 +167,15 @@
     width: 100%;
     max-width: var(--container);
     margin-inline: auto;
-    padding-inline: 24px;
+    /* 16px on the narrowest phones/foldables, easing to the 24px brand
+     * gutter as width allows. */
+    padding-inline: clamp(16px, 4.5vw, 24px);
+  }
+
+  @media (min-width: 640px) {
+    .container-site {
+      padding-inline: 24px;
+    }
   }
 
   @media (min-width: 768px) {
@@ -118,8 +190,26 @@
     }
   }
 
+  @media (min-width: 1920px) {
+    .container-site {
+      padding-inline: 48px;
+    }
+  }
+
+  @media (min-width: 2560px) {
+    .container-site {
+      padding-inline: 64px;
+    }
+  }
+
+  @media (min-width: 3840px) {
+    .container-site {
+      padding-inline: 96px;
+    }
+  }
+
   .section {
-    padding-block: 80px;
+    padding-block: clamp(64px, 14vw, 80px);
   }
 
   @media (min-width: 768px) {
@@ -134,6 +224,65 @@
     }
   }
 
+  @media (min-width: 1536px) {
+    .section {
+      padding-block: 128px;
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .section {
+      padding-block: 144px;
+    }
+  }
+
+  @media (min-width: 2560px) {
+    .section {
+      padding-block: 160px;
+    }
+  }
+
+  /*
+   * Page hero — the first section of EVERY page.
+   *
+   * Height is 100vh as specified, with 100svh layered on top where
+   * supported: on mobile browsers svh is the full visible viewport (the
+   * chrome-free height), so the hero fills the screen exactly instead of
+   * being cropped or jumping as the address bar shows/hides. It is a
+   * min-height, not a fixed height: taller content (stacked layouts on
+   * phones, the contact form, cover images) grows the hero past 100vh
+   * rather than overflowing or clipping. Content is vertically centred.
+   * Where a page's opening section also holds a long list (work, services,
+   * notes index), only the introductory block is the hero and the list
+   * follows in a normal section below.
+   */
+  .page-hero {
+    /* Base value for browsers without svh support. The @supports block
+     * below upgrades it — kept as separate rules so the CSS optimiser
+     * cannot collapse the vh fallback away. */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    padding-block: clamp(48px, 9vh, 96px);
+  }
+
+  @supports (min-height: 100svh) {
+    .page-hero {
+      min-height: 100svh;
+      padding-block: clamp(48px, 9svh, 96px);
+    }
+  }
+
+  /* Short landscape viewports (phones held sideways): keep the tighter
+   * rhythm so the hero content is not pushed too far apart. */
+  @media (max-height: 32rem) {
+    .page-hero {
+      padding-block: 40px;
+    }
+  }
+
   .eyebrow {
     font-size: 0.75rem;
     font-weight: 600;
@@ -142,8 +291,18 @@
     color: var(--accent);
   }
 
+  /* Narrowest phones/foldables (~280–360px): slightly tighter tracking so
+   * long eyebrows never force awkward wraps. */
+  @media (max-width: 24rem) {
+    .eyebrow {
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+    }
+  }
+
   .display-1 {
-    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    /* Fluid between a readable floor on small phones and the brand cap. */
+    font-size: clamp(2.25rem, 4vw + 1.25rem, 4.75rem);
     font-weight: 500;
     letter-spacing: -0.035em;
     line-height: 1.04;
@@ -151,7 +310,7 @@
 
   /* Hero headline: oversized editorial display type for the portfolio name. */
   .hero-title {
-    font-size: clamp(3.25rem, 9.5vw, 8rem);
+    font-size: clamp(2.75rem, 8vw + 1rem, 8rem);
     font-weight: 900;
     letter-spacing: -0.055em;
     line-height: 0.96;
@@ -159,15 +318,67 @@
   }
 
   .display-2 {
-    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    font-size: clamp(1.75rem, 3vw + 1rem, 3.25rem);
     letter-spacing: -0.03em;
     line-height: 1.1;
   }
 
   .lead {
-    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
     color: var(--muted);
     line-height: 1.7;
+  }
+
+  /* Large monitors / TVs viewed from a distance: display type keeps
+   * scaling past the desktop caps instead of looking lost at 1920px+. */
+  @media (min-width: 1920px) {
+    .hero-title {
+      font-size: clamp(8rem, 8.5vw, 10.5rem);
+    }
+
+    .display-1 {
+      font-size: clamp(4.75rem, 4vw, 6rem);
+    }
+
+    .display-2 {
+      font-size: clamp(3.25rem, 2.6vw, 4rem);
+    }
+
+    .lead {
+      font-size: clamp(1.25rem, 1.1vw, 1.375rem);
+    }
+  }
+
+  @media (min-width: 2560px) {
+    .hero-title {
+      font-size: clamp(10.5rem, 7.5vw, 13rem);
+    }
+
+    .display-1 {
+      font-size: clamp(6rem, 3.4vw, 7rem);
+    }
+
+    .display-2 {
+      font-size: clamp(4rem, 2.2vw, 4.75rem);
+    }
+
+    .lead {
+      font-size: clamp(1.375rem, 0.9vw, 1.5rem);
+    }
+  }
+
+  @media (min-width: 3840px) {
+    .hero-title {
+      font-size: clamp(13rem, 6.5vw, 16rem);
+    }
+
+    .display-1 {
+      font-size: clamp(7rem, 3vw, 8.5rem);
+    }
+
+    .display-2 {
+      font-size: clamp(4.75rem, 2vw, 5.75rem);
+    }
   }
 
   .card {
@@ -271,7 +482,8 @@
     background-color: var(--background);
     color: var(--foreground);
     font: inherit;
-    font-size: 0.9375rem;
+    /* 16px minimum: smaller inputs trigger an auto-zoom on focus in iOS. */
+    font-size: 1rem;
     transition: border-color 200ms ease, background-color 200ms ease;
   }
 
@@ -312,9 +524,12 @@
  * docs/work-carousel-animation.md for the motion spec.
  */
 .work-carousel {
-  --work-card-w: clamp(272px, 30vw, 396px);
+  /* Card tracks the viewport: a peek of the next card on phones (78vw,
+   * floored at 240px so 280px foldables still fit), larger cards on
+   * tablets, the original 30vw desktop rhythm, then up again for TVs. */
+  --work-card-w: clamp(240px, 78vw, 320px);
   --work-gap: 24px;
-  --work-edge: clamp(24px, 6vw, 96px);
+  --work-edge: clamp(16px, 6vw, 24px);
 
   position: relative;
   overflow: hidden;
@@ -358,10 +573,39 @@
   will-change: transform, opacity;
 }
 
+@media (min-width: 640px) {
+  .work-carousel {
+    --work-card-w: clamp(272px, 44vw, 360px);
+    --work-edge: clamp(24px, 6vw, 48px);
+  }
+}
+
 @media (min-width: 768px) {
   .work-carousel {
     --work-gap: 32px;
     padding-block: 12px 8px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .work-carousel {
+    --work-card-w: clamp(320px, 30vw, 396px);
+    --work-edge: clamp(40px, 6vw, 96px);
+  }
+}
+
+@media (min-width: 1920px) {
+  .work-carousel {
+    --work-card-w: 440px;
+    --work-gap: 40px;
+    --work-edge: 128px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .work-carousel {
+    --work-card-w: 480px;
+    --work-edge: 160px;
   }
 }
 
@@ -419,6 +663,12 @@
   .services-stack {
     --services-sticky-top: 7rem;
     gap: 32px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .services-stack {
+    gap: 40px;
   }
 }
 

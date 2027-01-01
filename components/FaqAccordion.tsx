@@ -25,7 +25,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? null : item.id)}
-                className="flex w-full min-h-14 items-center justify-between gap-6 px-6 py-5 text-left font-heading text-lg text-foreground transition-colors duration-200 hover:text-accent md:px-8 md:text-xl"
+                className="flex w-full min-h-14 items-center justify-between gap-4 px-5 py-5 text-left font-heading text-base text-foreground transition-colors duration-200 hover:text-accent xs:text-lg sm:gap-6 sm:px-6 md:px-8 md:text-xl"
               >
                 <span className="flex flex-wrap items-center gap-3">
                   {item.question}
@@ -49,7 +49,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
                   initial={reduced ? false : { opacity: 0, y: -4 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: reduced ? 0 : 0.2, ease: "easeOut" }}
-                  className="px-6 pb-6 text-[0.9375rem] leading-relaxed text-muted md:px-8"
+                  className="px-5 pb-6 text-[0.9375rem] leading-relaxed text-muted sm:px-6 md:px-8"
                 >
                   {item.answer}
                 </motion.p>

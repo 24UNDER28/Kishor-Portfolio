@@ -27,7 +27,7 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <section className="section pt-16 md:pt-24">
+      <section className="page-hero">
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-7">
             <p className="eyebrow mb-4">About</p>
@@ -37,7 +37,7 @@ export default function AboutPage() {
               between acquisition and revenue, and build reporting that people trust.
             </p>
           </Reveal>
-          <Reveal delay={0.08} className="card flex flex-col justify-between gap-8 p-8 lg:col-span-5">
+          <Reveal delay={0.08} className="card flex flex-col justify-between gap-8 p-6 sm:p-8 3xl:p-10 lg:col-span-5">
             <div>
               <p className="eyebrow">Based in</p>
               <p className="mt-3 font-heading text-2xl">Kathmandu, Nepal</p>
@@ -59,9 +59,16 @@ export default function AboutPage() {
             <p className="eyebrow mb-4">How I work</p>
             <h2 className="display-2">Three principles</h2>
           </Reveal>
-          <ul className="grid gap-6 md:grid-cols-3">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {principles.map((item, index) => (
-              <Reveal as="li" key={item.title} delay={index * 0.06} className="card p-6 md:p-8">
+              <Reveal
+                as="li"
+                key={item.title}
+                delay={index * 0.06}
+                className={`card p-6 md:p-8 3xl:p-10 ${
+                  index === principles.length - 1 ? "sm:max-lg:col-span-2" : ""
+                }`}
+              >
                 <p className="eyebrow">0{index + 1}</p>
                 <h3 className="mt-4 text-2xl">{item.title}</h3>
                 <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">{item.body}</p>

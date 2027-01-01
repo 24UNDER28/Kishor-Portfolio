@@ -16,7 +16,7 @@ export default function SectionHeading({
   id,
 }: SectionHeadingProps) {
   return (
-    <Reveal className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
+    <Reveal className="mb-10 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between 3xl:mb-20">
       <div className="max-w-2xl">
         <p className="eyebrow mb-4">{eyebrow}</p>
         <h2 id={id} className="display-2">

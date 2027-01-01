@@ -43,14 +43,14 @@ function ServiceCard({ service, index, count, progress, reduced }: ServiceCardPr
         scale: reduced ? 1 : scale,
         opacity: reduced ? 1 : opacity,
       }}
-      className="card services-stack__card w-full p-6 shadow-[0_24px_60px_-32px_rgba(23,33,28,0.4)] sm:p-8 lg:p-10"
+      className="card services-stack__card w-full p-5 shadow-[0_24px_60px_-32px_rgba(23,33,28,0.4)] xs:p-6 sm:p-8 lg:p-10 3xl:p-12"
     >
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12 3xl:gap-16">
         <div>
           <p className="eyebrow">
             {pad(index + 1)} <span className="text-muted">/ {pad(count)}</span>
           </p>
-          <h3 id={titleId} className="mt-5 text-3xl md:text-4xl lg:text-5xl">
+          <h3 id={titleId} className="mt-5 text-2xl xs:text-3xl md:text-4xl lg:text-5xl 3xl:text-6xl">
             {service.name}
           </h3>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
@@ -74,7 +74,7 @@ function ServiceCard({ service, index, count, progress, reduced }: ServiceCardPr
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
               Starting price
             </p>
-            <p className="mt-2 flex flex-wrap items-center gap-2 font-heading text-xl md:text-2xl">
+            <p className="mt-2 flex flex-wrap items-center gap-2 font-heading text-xl md:text-2xl 3xl:text-3xl">
               {service.price}
               {service.placeholder ? (
                 <span className="placeholder-pill">Placeholder</span>

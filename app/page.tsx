@@ -77,7 +77,7 @@ export default function HomePage() {
               </Link>
             }
           />
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:[&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
             {latest.map((note) => (
               <NoteCard key={note.slug} note={note} />
             ))}
@@ -104,7 +104,7 @@ export default function HomePage() {
 
       <section aria-labelledby="cta-title" className="pb-20 md:pb-28">
         <div className="container-site">
-          <Reveal className="relative overflow-hidden rounded-[28px] bg-accent px-6 py-14 text-white md:px-16 md:py-20">
+          <Reveal className="relative overflow-hidden rounded-[28px] bg-accent px-5 py-12 text-white xs:px-8 sm:px-10 md:px-16 md:py-20 3xl:px-20 3xl:py-24">
             <p className="eyebrow mb-5 text-white/85">{closingCta.eyebrow}</p>
             <h2 id="cta-title" className="display-2 max-w-3xl text-white">
               {closingCta.heading}
@@ -113,7 +113,7 @@ export default function HomePage() {
             <div className="mt-10">
               <Link
                 href={closingCta.button.href}
-                className="btn bg-white text-accent hover:bg-accent-soft hover:text-accent-hover"
+                className="btn w-full bg-white text-accent hover:bg-accent-soft hover:text-accent-hover xs:w-auto"
               >
                 {closingCta.button.label}
               </Link>

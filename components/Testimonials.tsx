@@ -3,9 +3,16 @@ import { testimonials } from "@/lib/data";
 
 export default function Testimonials() {
   return (
-    <ul className="grid gap-6 md:grid-cols-3">
+    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {testimonials.map((item, index) => (
-        <Reveal as="li" key={item.id} delay={index * 0.06} className="card flex h-full flex-col p-6 md:p-8">
+        <Reveal
+          as="li"
+          key={item.id}
+          delay={index * 0.06}
+          className={`card flex h-full flex-col p-6 md:p-8 3xl:p-10 ${
+            index === testimonials.length - 1 ? "sm:max-lg:col-span-2" : ""
+          }`}
+        >
           <figure className="flex h-full flex-col">
             <span aria-hidden="true" className="font-heading text-5xl leading-none text-accent">
               “
