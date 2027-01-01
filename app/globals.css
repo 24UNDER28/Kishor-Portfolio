@@ -2,20 +2,30 @@
 
 /*
  * Kishor Shahi — Growth Marketing Specialist
- * Design tokens (see BRAND.md). Warm editorial paper, deep forest accent,
+ * Design tokens (see BRAND.md). Pure white page, brick-red accent on a
+ * six-colour palette (brick, near-black, greige, plum-brown, teal, cobalt),
  * 8px spacing scale, fluid container (1200px base, scaling up on large
  * monitors / TVs — see the breakpoint scale below).
  */
 :root {
-  --background: #faf7f2;
-  --foreground: #17211c;
-  --accent: #1f6f50;
-  --accent-hover: #18573e;
-  --accent-soft: #e7f0ea;
-  --muted: #6b746f;
-  --border: #e5dfd5;
-  --surface: #fffdf9;
-  --error: #a32c2c;
+  /* Six-colour global palette (raw values; semantic tokens below map onto them). */
+  --palette-brick: #b82118;
+  --palette-ink: #111113;
+  --palette-greige: #cbbfbc;
+  --palette-plum: #6a4845;
+  --palette-teal: #6b9da3;
+  --palette-cobalt: #3a5b9d;
+
+  /* Semantic tokens. */
+  --background: #ffffff;
+  --foreground: #111113;
+  --accent: #b82118;
+  --accent-hover: #8f1a13;
+  --accent-soft: #f6e4e2;
+  --muted: #6a4845;
+  --border: #cbbfbc;
+  --surface: #f7f4f2;
+  --error: #b82118;
 
   --space-1: 8px;
   --space-2: 16px;
@@ -89,6 +99,8 @@
   --color-border: var(--border);
   --color-surface: var(--surface);
   --color-error: var(--error);
+  --color-teal: var(--palette-teal);
+  --color-cobalt: var(--palette-cobalt);
 
   /*
    * Global typefaces (see BRAND.md): Thunder headings, Cal Sans
@@ -499,7 +511,9 @@
     width: 100%;
     min-height: 48px;
     padding: 12px 16px;
-    border: 1px solid var(--border);
+    /* Inputs need a 3:1 boundary against white (WCAG 1.4.11), so they use
+       the plum-brown muted tone rather than the decorative greige hairline. */
+    border: 1px solid var(--muted);
     border-radius: 12px;
     background-color: var(--background);
     color: var(--foreground);
@@ -848,6 +862,7 @@
 /* Hero backdrop: soft brand glow (decorative). */
 .hero-glow {
   background:
-    radial-gradient(60% 55% at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 70%),
-    radial-gradient(40% 40% at 50% 30%, var(--accent-soft) 0%, transparent 75%);
+    radial-gradient(60% 55% at 50% 0%, color-mix(in srgb, var(--palette-brick) 12%, transparent) 0%, transparent 70%),
+    radial-gradient(45% 45% at 85% 10%, color-mix(in srgb, var(--palette-teal) 16%, transparent) 0%, transparent 70%),
+    radial-gradient(40% 40% at 15% 20%, color-mix(in srgb, var(--palette-cobalt) 8%, transparent) 0%, transparent 75%);
 }

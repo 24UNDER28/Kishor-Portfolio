@@ -43,7 +43,7 @@ function ServiceCard({ service, index, count, progress, reduced }: ServiceCardPr
         scale: reduced ? 1 : scale,
         opacity: reduced ? 1 : opacity,
       }}
-      className="card services-stack__card w-full p-5 shadow-[0_24px_60px_-32px_rgba(23,33,28,0.4)] xs:p-6 sm:p-8 lg:p-10 3xl:p-12"
+      className="card services-stack__card w-full p-5 shadow-[0_24px_60px_-32px_rgba(17,17,19,0.3)] xs:p-6 sm:p-8 lg:p-10 3xl:p-12"
     >
       <div className="grid flex-1 grid-rows-[auto_minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:grid-rows-[minmax(0,1fr)] lg:gap-12 3xl:gap-16">
         <div>

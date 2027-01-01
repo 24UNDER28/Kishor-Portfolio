@@ -1,20 +1,42 @@
 # Brand — Kishor Shahi
 
-Growth Marketing Specialist. Warm editorial paper, deep forest accent, calm and measured.
+Growth Marketing Specialist. Pure white canvas, brick-red accent, a six-colour palette (brick, near-black, greige, plum-brown, teal, cobalt). Calm, precise and measured.
 
-## Colour tokens (`app/globals.css`)
+## Colour guidelines (`app/globals.css`)
+
+Global palette, set by the brand owner and applied as the single colour
+system for the site. Pure white is the page background.
+
+| Palette colour | Hex | Role |
+| --- | --- | --- |
+| Brick red | `#B82118` | Primary accent: links, eyebrows, primary buttons, active nav, closing CTA |
+| Near-black | `#111113` | Body text and headings |
+| Greige | `#CBBFBC` | Hairlines and card borders (decorative) |
+| Plum-brown | `#6A4845` | Secondary text, input borders |
+| Teal | `#6B9DA3` | Secondary accent: hero glow, icon and decorative accents (not for text on white) |
+| Cobalt blue | `#3A5B9D` | Secondary accent: decorative accents; text-safe on white (≈6.6:1) |
+
+### Semantic tokens
 
 | Token | Hex | Use | Contrast on background |
 | --- | --- | --- | --- |
-| `--background` | `#FAF7F2` | Page background | — |
-| `--foreground` | `#17211C` | Text, headings | ≈15:1 |
-| `--accent` | `#1F6F50` | Links, eyebrows, primary buttons | ≈5.7:1 (white on accent ≈6.1:1) |
-| `--muted` | `#6B746F` | Secondary text | ≈4.5:1 |
-| `--border` | `#E5DFD5` | Hairlines, card borders | decorative |
-| `--surface` | `#FFFDF9` | Cards, alternate sections | — |
-| `--accent-soft` | `#E7F0EA` | Tints, image placeholders | — |
-| `--accent-hover` | `#18573E` | Primary button hover | — |
-| `--error` | `#A32C2C` | Validation and error states | ≈7:1 |
+| `--background` | `#FFFFFF` | Page background (mandated pure white) | — |
+| `--foreground` | `#111113` | Text, headings | ≈18.9:1 |
+| `--accent` | `#B82118` | Links, eyebrows, primary buttons | ≈6.4:1 (white on accent ≈6.4:1) |
+| `--accent-hover` | `#8F1A13` | Primary button hover, darker brick | ≈9:1 |
+| `--accent-soft` | `#F6E4E2` | Tints, image placeholders, selected states | — |
+| `--muted` | `#6A4845` | Secondary text; input borders | ≈8:1 |
+| `--border` | `#CBBFBC` | Hairlines, card borders | decorative only (≈1.8:1) |
+| `--surface` | `#F7F4F2` | Cards, alternate sections (greige tint) | — |
+| `--error` | `#B82118` | Validation and error states | ≈6.4:1 |
+| `--palette-teal` / `--palette-cobalt` | `#6B9DA3` / `#3A5B9D` | Raw palette values; also exposed as `teal` / `cobalt` Tailwind colours (e.g. `bg-cobalt`) | see palette table above |
+
+### Rules
+
+- Never put body copy in greige (`--border`) or teal; they fail text contrast on white.
+- Use the brick accent sparingly: one primary action per view, plus links and eyebrows.
+- Teal and cobalt are supporting colours. Keep them decorative, never competing with brick.
+- Components use the semantic tokens only. Change colour here, not per component.
 
 ## Typography
 
@@ -34,7 +56,7 @@ Growth Marketing Specialist. Warm editorial paper, deep forest accent, calm and 
   `--font-body` in `app/globals.css` (`@theme inline` also exposes the
   `font-heading` / `font-subheading` utilities). Set typefaces there,
   never per component; `h1`–`h4` inherit the heading token.
-- Eyebrows: 12px, uppercase, 0.14em tracking, accent colour.
+- Eyebrows: 12px, uppercase, 0.14em tracking, accent colour (brick red).
 
 ## Spacing and layout
 

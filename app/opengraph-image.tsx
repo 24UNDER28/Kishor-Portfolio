@@ -16,8 +16,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px 96px",
-          background: "#FAF7F2",
-          color: "#17211C",
+          background: "#FFFFFF",
+          color: "#111113",
           position: "relative",
         }}
       >
@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
             width: 520,
             height: 520,
             borderRadius: "50%",
-            background: "#1F6F50",
+            background: "#B82118",
             opacity: 0.92,
             display: "flex",
           }}
@@ -42,15 +42,15 @@ export default function OpenGraphImage() {
             width: 300,
             height: 300,
             borderRadius: "50%",
-            background: "#E7F0EA",
+            background: "#3A5B9D",
             display: "flex",
           }}
         />
-        <div style={{ fontSize: 26, letterSpacing: 4, color: "#1F6F50", display: "flex", textTransform: "uppercase" }}>
+        <div style={{ fontSize: 26, letterSpacing: 4, color: "#B82118", display: "flex", textTransform: "uppercase" }}>
           {site.role}
         </div>
         <div style={{ marginTop: 28, fontSize: 96, letterSpacing: -3, display: "flex" }}>{site.name}</div>
-        <div style={{ marginTop: 24, fontSize: 32, fontWeight: 900, color: "#6B746F", maxWidth: 760, display: "flex" }}>
+        <div style={{ marginTop: 24, fontSize: 32, fontWeight: 900, color: "#6A4845", maxWidth: 760, display: "flex" }}>
           {site.tagline}
         </div>
       </div>
