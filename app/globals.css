@@ -645,6 +645,11 @@
  */
 .services-stack {
   --services-sticky-top: 6rem;
+  /* Natural (single-height) size of the tallest service card at this width,
+   * measured from the type/spacing scale: ~540px on phones, ~520px on
+   * tablets (stacked columns), ~345px on desktop (two columns), ~370px at
+   * 1920px+. The card minimum below doubles it. */
+  --services-card-h: 540px;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -655,6 +660,15 @@
 
 .services-stack__card {
   position: sticky;
+  /* Doubled card height. The min() cap keeps a stuck card inside the
+   * viewport (below the sticky header): a card taller than the viewport
+   * would hide its price below the fold until the next card covers it.
+   * Cards whose content is taller than the cap (very narrow phones) just
+   * exceed the minimum, as before. vh first, svh where supported. */
+  min-height: min(calc(var(--services-card-h) * 2), calc(100vh - var(--services-sticky-top) - 24px));
+  min-height: min(calc(var(--services-card-h) * 2), calc(100svh - var(--services-sticky-top) - 24px));
+  display: flex;
+  flex-direction: column;
   transform-origin: center top;
   will-change: transform, opacity;
 }
@@ -662,13 +676,27 @@
 @media (min-width: 768px) {
   .services-stack {
     --services-sticky-top: 7rem;
+    --services-card-h: 520px;
     gap: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-stack {
+    --services-card-h: 345px;
   }
 }
 
 @media (min-width: 1920px) {
   .services-stack {
+    --services-card-h: 370px;
     gap: 40px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .services-stack {
+    --services-card-h: 335px;
   }
 }
 
@@ -679,6 +707,9 @@
 
   .services-stack__card {
     position: static;
+    /* Static list: the page scrolls past the full doubled height, so the
+     * viewport cap used for the sticky stack is not needed. */
+    min-height: calc(var(--services-card-h) * 2);
     transform: none !important;
     opacity: 1 !important;
     will-change: auto;
