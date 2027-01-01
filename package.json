@@ -16,7 +16,6 @@
     "shadcn": "shadcn"
   },
   "dependencies": {
-    "@fontsource-variable/funnel-sans": "^6.0.1",
     "@fontsource-variable/geist-mono": "^6.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

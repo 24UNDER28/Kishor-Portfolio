@@ -32,5 +32,5 @@ These notes describe general portfolio-site patterns and how this project applie
   static, snapped horizontal list.
 
 ## Typography and colour
-- Geometric sans display headings (Funnel Sans) over a monospace body in Light (Geist Mono).
+- Thunder display headings over a monospace body in Light (Geist Mono). Thunder is loaded as a variable font (wght 100–900, LC contrast) via `next/font/local` and mapped to the single `--font-heading` token, so every `h1`–`h4` and `font-heading` utility follows it.
 - Tokens defined in `app/globals.css` and documented in `BRAND.md`.
