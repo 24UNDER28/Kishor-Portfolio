@@ -45,7 +45,7 @@ function ServiceCard({ service, index, count, progress, reduced }: ServiceCardPr
       }}
       className="card services-stack__card w-full p-5 shadow-[0_24px_60px_-32px_rgba(23,33,28,0.4)] xs:p-6 sm:p-8 lg:p-10 3xl:p-12"
     >
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12 3xl:gap-16">
+      <div className="grid flex-1 grid-rows-[auto_minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:grid-rows-[minmax(0,1fr)] lg:gap-12 3xl:gap-16">
         <div>
           <p className="eyebrow">
             {pad(index + 1)} <span className="text-muted">/ {pad(count)}</span>
@@ -59,7 +59,7 @@ function ServiceCard({ service, index, count, progress, reduced }: ServiceCardPr
         </div>
 
         <div className="flex flex-col lg:border-l lg:border-border lg:pl-10">
-          <ul className="mt-8 flex flex-col gap-3 text-[0.9375rem] text-foreground lg:mt-0 md:text-base">
+          <ul className="mt-8 flex flex-col gap-3 pb-8 text-[0.9375rem] text-foreground lg:mt-0 lg:pb-0 md:text-base">
             {service.includes.map((item) => (
               <li key={item} className="flex gap-3">
                 <span
@@ -70,7 +70,7 @@ function ServiceCard({ service, index, count, progress, reduced }: ServiceCardPr
               </li>
             ))}
           </ul>
-          <div className="mt-8 border-t border-border pt-6 lg:mt-auto">
+          <div className="mt-auto border-t border-border pt-6">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
               Starting price
             </p>

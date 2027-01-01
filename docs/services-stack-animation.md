@@ -18,6 +18,17 @@ narrow carousel, and the interaction is driven by normal page scrolling.
   drag state, duplicate content, or carousel control to manage.
 - A small amount of bottom padding gives the final card room to settle before
   the following section arrives.
+- Card height is doubled from its natural content height. The tallest card
+  measured ~345px on desktop (two columns), ~370px at 1920px+, ~520px on
+  tablets and ~540px on phones (stacked columns); those values live in the
+  `--services-card-h` custom property in `globals.css`, and the card minimum
+  is `min(2 × --services-card-h, 100svh − sticky top − 24px)`. The viewport
+  cap stops a stuck card from hiding its price below the fold on short
+  viewports; content taller than the minimum (very narrow phones) exceeds
+  it as before. The extra height is distributed rather than left empty:
+  the inner grid fills the card (`flex-1` plus a `1fr` row) and the price
+  block is pinned to the bottom with `mt-auto`. Reduced-motion cards are a
+  static list and keep the full uncapped double height.
 
 ## Scroll-linked motion
 
