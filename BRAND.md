@@ -18,7 +18,11 @@ Growth Marketing Specialist. Warm editorial paper, deep forest accent, calm and 
 
 ## Typography
 
-- Headings: **Funnel Sans** (variable 300–800, self-hosted via `@fontsource-variable/funnel-sans`).
+- Headings: **Thunder** (variable 100–900, self-hosted from
+  `Fonts/Thunder-VF.ttf` via `next/font/local` in `app/layout.tsx`, exposed
+  as `--font-thunder`). Only the weight axis is loaded; the contrast axis
+  stays at its LC default. Thunder's spacing is already tight, so headings
+  carry no negative letter-spacing.
 - Body, descriptions and UI: **Geist Mono Light** (variable 100–900, self-hosted via
   `@fontsource-variable/geist-mono`). `body` sets `font-weight: 300`; labels,
   eyebrows and buttons opt up to 500–600.

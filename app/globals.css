@@ -90,8 +90,17 @@
   --color-surface: var(--surface);
   --color-error: var(--error);
 
-  /* Global typefaces (see BRAND.md): Funnel Sans headings, Geist Mono Light body. */
-  --font-heading: "Funnel Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /*
+   * Global typefaces (see BRAND.md): Thunder headings, Geist Mono Light
+   * body. Thunder is the uploaded variable font in Fonts/, loaded by
+   * next/font/local in app/layout.tsx as --font-thunder. This token is
+   * the single source for every heading (h1–h4 inherit it below) and for
+   * the Tailwind `font-heading` utility, so swapping fonts here swaps
+   * them everywhere. Thunder is already tightly spaced — its ink nearly
+   * touches at 0 tracking — so heading rules carry no negative
+   * letter-spacing (the values tuned for the previous face are removed).
+   */
+  --font-heading: var(--font-thunder), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-card: var(--radius-card);
@@ -140,7 +149,6 @@
   h4 {
     font-family: var(--font-heading);
     font-weight: 500;
-    letter-spacing: -0.025em;
     line-height: 1.08;
     color: var(--foreground);
     text-wrap: balance;
@@ -304,7 +312,6 @@
     /* Fluid between a readable floor on small phones and the brand cap. */
     font-size: clamp(2.25rem, 4vw + 1.25rem, 4.75rem);
     font-weight: 500;
-    letter-spacing: -0.035em;
     line-height: 1.04;
   }
 
@@ -318,13 +325,11 @@
   .hero-title {
     font-size: var(--hero-marquee-size, clamp(5.5rem, 16vw + 2rem, 16rem));
     font-weight: 900;
-    letter-spacing: -0.055em;
     line-height: 0.96;
   }
 
   .display-2 {
     font-size: clamp(1.75rem, 3vw + 1rem, 3.25rem);
-    letter-spacing: -0.03em;
     line-height: 1.1;
   }
 
@@ -727,9 +732,9 @@
 .hero-home {
   --hero-marquee-size: clamp(5.5rem, 16vw + 2rem, 16rem);
   /* Scroll speed is kept roughly constant (~100px/s) as the type grows:
-   * one repeat of the name is ~10.8em wide at every size, so the loop
-   * duration grows with the breakpoints below. */
-  --hero-marquee-duration: 14s;
+   * one repeat of the name is ~6.9em wide in Thunder (900, LC) at every
+   * size, so the loop duration grows with the breakpoints below. */
+  --hero-marquee-duration: 8s;
   padding-bottom: calc(6rem + var(--hero-marquee-size) * 0.96);
 }
 
@@ -745,7 +750,7 @@
 .hero-marquee__track {
   display: flex;
   width: max-content;
-  animation: hero-marquee var(--hero-marquee-duration, 14s) linear infinite;
+  animation: hero-marquee var(--hero-marquee-duration, 8s) linear infinite;
   will-change: transform;
 }
 
@@ -769,34 +774,34 @@
 
 @media (min-width: 768px) {
   .hero-home {
-    --hero-marquee-duration: 18s;
+    --hero-marquee-duration: 11s;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-home {
-    --hero-marquee-duration: 22s;
+    --hero-marquee-duration: 14s;
   }
 }
 
 @media (min-width: 1920px) {
   .hero-home {
     --hero-marquee-size: clamp(16rem, 17vw, 21rem);
-    --hero-marquee-duration: 30s;
+    --hero-marquee-duration: 23s;
   }
 }
 
 @media (min-width: 2560px) {
   .hero-home {
     --hero-marquee-size: clamp(21rem, 15vw, 26rem);
-    --hero-marquee-duration: 38s;
+    --hero-marquee-duration: 28s;
   }
 }
 
 @media (min-width: 3840px) {
   .hero-home {
     --hero-marquee-size: clamp(26rem, 13vw, 32rem);
-    --hero-marquee-duration: 46s;
+    --hero-marquee-duration: 36s;
   }
 }
 

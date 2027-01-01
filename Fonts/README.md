@@ -4,34 +4,23 @@ Custom fonts for this site go here.
 
 ## Thunder (uploaded 2027-01-01)
 
-The uploads contained only the kit's per-style `.css` and specimen
-`.html` files (a second upload on the same day added the fuller
-`.eot`/`.woff`/`.ttf` variants of those stylesheets and one extra
-style, `Thunder-BoldHCItalic`), which have been copied into this
-folder. The actual font binaries were missing from both uploads —
-each `.css` file points to font files with the same base name
-(`.woff2`, `.woff`, `.ttf` and/or `.otf`). Note: chat attachments
-may be dropping binary font files, so uploading via the GitHub web
-UI into this folder (branch `arena/de865e42-kishor-portfolio`) or
-as a single `.zip` in chat is more reliable.
+The site's global heading typeface is **Thunder**, loaded from
+`Thunder-VF.ttf` in this folder via `next/font/local` in
+`app/layout.tsx` (exposed as `--font-thunder`, consumed by the
+`--font-heading` token in `app/globals.css`). It is a variable font
+with axes `wght` 100–900, `CNTR` 0–100 (contrast: 0 = LC, 100 = HC)
+and `ital` 0–14; only the weight axis is loaded, so headings render
+at the LC default — the HC hairlines nearly vanish at Black weights
+and at small heading sizes.
 
-Still needed in this folder (the `.woff2` set is enough for the web):
-
-- `Thunder-BoldHC.woff2`
-- `Thunder-BoldHCItalic.woff2`
-- `Thunder-ExtraBoldHC.woff2`
-- `Thunder-ExtraBoldHCItalic.woff2`
-- `Thunder-ExtraBoldLC.woff2`
-- `Thunder-ExtraBoldLCItalic.woff2`
-- `Thunder-BlackHC.woff2`
-- `Thunder-BlackHCItalic.woff2`
-- `Thunder-BlackLC.woff2`
-- `Thunder-BlackLCItalic.woff2`
-
-Once those files are present, `thunder.css` in this folder is a
-consolidated stylesheet with one `@font-face` rule per style/weight,
-ready to be imported by the site. It is deliberately not imported
-yet — the site currently uses Funnel Sans (headings) and Geist Mono
-(body) via Fontsource in `app/layout.tsx`.
+The remaining files here are the static kit that was uploaded
+alongside the variable font: per-style `.otf` binaries (Medium,
+SemiBold, Bold, ExtraBold and Black in HC and/or LC, some italic),
+the kit's per-style `.css`/specimen `.html` files, and
+`thunder.css`, a consolidated stylesheet for the static styles.
+`thunder.css` is **not** imported by the site (it references
+`.woff2`/`.woff`/`.ttf` statics that were never uploaded), and the
+static `.otf` files are available if a specific weight/contrast is
+ever needed directly.
 
 Use only fonts you hold a licence for.

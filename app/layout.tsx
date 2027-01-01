@@ -1,11 +1,27 @@
 import type { Metadata, Viewport } from "next";
-// Self-hosted via Fontsource: no third-party font requests at runtime.
-import "@fontsource-variable/funnel-sans/wght.css";
+import localFont from "next/font/local";
+// Self-hosted: no third-party font requests at runtime. Headings use the
+// uploaded Thunder variable font (see Fonts/); body uses Fontsource Geist Mono.
 import "@fontsource-variable/geist-mono/wght.css";
 import "./globals.css";
 import { site } from "@/lib/data";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+
+/**
+ * Thunder (variable, wght 100–900) — the global heading typeface, exposed
+ * as --font-thunder and consumed by the --font-heading token in
+ * globals.css. Only the weight axis is declared; the font's secondary
+ * CNTR (contrast) axis stays at its default (0 = LC), whose thicker
+ * hairlines stay legible at small heading sizes — the HC instances
+ * nearly vanish at Black weights.
+ */
+const thunder = localFont({
+  src: "../Fonts/Thunder-VF.ttf",
+  variable: "--font-thunder",
+  weight: "100 900",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -44,7 +60,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={thunder.variable}>
       <body className="flex min-h-svh flex-col bg-background text-foreground">
         <a
           href="#main"
