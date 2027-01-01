@@ -1,60 +1,45 @@
 import assert from "node:assert/strict";
-import {
-  STACK_MOTION,
-  decideSwipe,
-  rotateOrder,
-  stackPose,
-} from "../lib/servicesStack.ts";
+import { STACK_MOTION, stackCardPose } from "../lib/servicesStack.ts";
 
-// 1. Front pose is the identity; the cascade steps down evenly behind it.
+// 1. Before the stack starts, every card is full size and fully opaque.
 {
-  const front = stackPose(0, 3);
-  assert.equal(front.x, 0);
-  assert.equal(front.y, 0);
-  assert.equal(front.scale, 1);
-  assert.equal(front.opacity, 1);
-
-  const one = stackPose(1, 3);
-  const two = stackPose(2, 3);
-  assert.equal(one.y, STACK_MOTION.spacing);
-  assert.equal(two.y, STACK_MOTION.spacing * 2);
-  assert.ok(Math.abs(one.scale - (1 - STACK_MOTION.scaleStep)) < 1e-9);
-  assert.ok(Math.abs(two.scale - (1 - STACK_MOTION.scaleStep * 2)) < 1e-9);
-  assert.ok(front.zIndex > one.zIndex && one.zIndex > two.zIndex, "front card on top");
-  assert.ok(one.opacity < 1 && two.opacity < one.opacity, "back of deck recedes");
-}
-
-// 2. Rotating the deck is a pure permutation — the dropped card recycles to
-//    the back and nothing is lost or duplicated, however often it loops.
-{
-  let order = [0, 1, 2];
-  for (let i = 0; i < 9; i++) {
-    order = rotateOrder(order, 1);
-    assert.deepEqual([...order].sort(), [0, 1, 2]);
+  for (let index = 0; index < 3; index++) {
+    const pose = stackCardPose(0, index, 3);
+    assert.equal(pose.scale, 1);
+    assert.equal(pose.opacity, 1);
   }
-  assert.deepEqual(order, [0, 1, 2], "three drops = full loop back to start");
-  assert.deepEqual(rotateOrder([0, 1, 2], -1), [2, 0, 1], "backwards step");
-  assert.deepEqual(rotateOrder([0, 1, 2], 4), [1, 2, 0], "steps wrap");
-  assert.deepEqual(rotateOrder([], 1), []);
 }
 
-// 3. Swipe decision: distance or a fast flick steps the deck; a short
-//    tug snaps back (null).
+// 2. At the end, earlier cards recede by one step per card behind them while
+//    the last card remains full size for reading.
 {
-  assert.equal(decideSwipe(-STACK_MOTION.swipeThresholdPx, 0), "next");
-  assert.equal(decideSwipe(0, -STACK_MOTION.swipeVelocity), "next");
-  assert.equal(decideSwipe(STACK_MOTION.swipeThresholdPx, 0), "prev");
-  assert.equal(decideSwipe(0, STACK_MOTION.swipeVelocity), "prev");
-  assert.equal(decideSwipe(-20, -120), null);
-  assert.equal(decideSwipe(0, 0), null);
+  const first = stackCardPose(1, 0, 3);
+  const second = stackCardPose(1, 1, 3);
+  const last = stackCardPose(1, 2, 3);
+
+  assert.ok(Math.abs(first.scale - (1 - STACK_MOTION.scaleStep * 2)) < 1e-9);
+  assert.ok(Math.abs(first.opacity - (1 - STACK_MOTION.opacityStep * 2)) < 1e-9);
+  assert.ok(Math.abs(second.scale - (1 - STACK_MOTION.scaleStep)) < 1e-9);
+  assert.ok(Math.abs(second.opacity - (1 - STACK_MOTION.opacityStep)) < 1e-9);
+  assert.equal(last.scale, 1);
+  assert.equal(last.opacity, 1);
+  assert.ok(first.scale < second.scale && second.scale < last.scale);
 }
 
-// 4. Timing constants stay sane (a shuffle speed, never an instant swap,
-//    when motion is allowed).
+// 3. Progress is clamped at both ends, including for a single-card stack.
 {
-  assert.ok(STACK_MOTION.dwellMs >= 2000, "dwell long enough to read the front card");
-  assert.ok(STACK_MOTION.transitionSeconds > 0.4 && STACK_MOTION.transitionSeconds < 1.5);
-  assert.ok(STACK_MOTION.scaleStep > 0 && STACK_MOTION.scaleStep <= 0.2);
+  assert.deepEqual(stackCardPose(-1, 0, 3), stackCardPose(0, 0, 3));
+  assert.deepEqual(stackCardPose(2, 0, 3), stackCardPose(1, 0, 3));
+  assert.deepEqual(stackCardPose(0.5, 0, 1), { scale: 1, opacity: 1 });
+}
+
+// 4. Invalid indexes are contained rather than producing negative depths or
+//    transforms outside the intended range.
+{
+  assert.deepEqual(stackCardPose(0.5, -10, 3), stackCardPose(0.5, 0, 3));
+  assert.deepEqual(stackCardPose(0.5, 99, 3), stackCardPose(0.5, 2, 3));
+  assert.deepEqual(stackCardPose(0.5, 0, 0), { scale: 1, opacity: 1 });
+  assert.ok(STACK_MOTION.stickyOffsetPx > 0);
 }
 
 console.log("services-stack.test.ts — all assertions passed");
