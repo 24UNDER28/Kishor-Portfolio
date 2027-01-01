@@ -1,87 +1,45 @@
 /**
- * Pure motion maths for the Services stacked-card deck.
+ * Scroll-linked pose maths for the Services sticky card stack.
  *
- * The reference (https://stackedcard.framer.website/, a Framer "Stacked Card"
- * showcase) is a deck, not a rail: one card sits in front and the rest peek
- * out behind it, each pushed down and shrunk by a fixed step. On every beat
- * the front card *drops* — it slides horizontally off to the left, slightly
- * rotated, fading as it leaves — while the next card scales up into its
- * place and every card behind it moves one step up the cascade. The dropped
- * card is recycled to the very back of the deck, which is what makes the
- * show loop forever.
- *
- * The Framer bundle is compiled, so its millisecond values are not readable
- * from the page; the numbers below reproduce the observable mechanics (dwell,
- * cascade scale/spacing, horizontal drop-off) and are all in one place so the
- * feel can be tuned against the reference by eye. See
- * docs/services-stack-animation.md for the full analysis.
+ * Sticky positioning is handled by CSS. This module only calculates the
+ * subtle scale and fade applied to cards as later cards cover them, keeping
+ * the motion deterministic and easy to test.
  */
 
 export const STACK_MOTION = {
-  /** How long a card rests in front before the deck auto-advances, ms. */
-  dwellMs: 3200,
-  /** Duration of every shuffle (drop-out, scale-up, settle), s. */
-  transitionSeconds: 0.72,
-  /** How much each card behind the front one shrinks (per depth step). */
-  scaleStep: 0.06,
-  /** How far each card behind the front one drops, px per depth step. */
-  spacing: 20,
-  /** Extra dimming per depth step, so the back of the deck recedes. */
+  /** Vertical peek left between successive sticky cards. */
+  stickyOffsetPx: 16,
+  /** Scale removed for each card behind the front card at the end of the stack. */
+  scaleStep: 0.035,
+  /** Opacity removed for each card behind the front card at the end of the stack. */
   opacityStep: 0.04,
-  /** Rotation (deg) the front card picks up as it slides away to the left. */
-  exitRotateDeg: -4,
-  /** How far past the card's own width the drop travels before it has faded. */
-  exitTravel: 1.18,
-  /** Pointer travel, px, that turns a drag into a step instead of a snap-back. */
-  swipeThresholdPx: 64,
-  /** Flick velocity, px/s, that also turns a drag into a step. */
-  swipeVelocity: 500,
 } as const;
 
-/** The deck's ease-out curve — the same cubic-bezier the site's Reveal uses. */
-export const STACK_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-export interface StackPose {
-  x: number;
-  y: number;
+export interface StackCardPose {
   scale: number;
-  rotate: number;
   opacity: number;
-  zIndex: number;
 }
+
+const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1);
 
 /**
- * Pose of the card `depth` steps behind the front (0 = in front).
- * Scale and spacing are linear per step — the cascade is even, exactly like
- * a paper deck: each layer peeks the same amount past the one in front.
+ * Return the pose for a card at a given stack scroll progress (0–1).
+ *
+ * A card starts at full size. As subsequent cards arrive, it recedes by one
+ * scale/opacity step per card behind the front. The last card stays at full
+ * size because it is the card currently being read. Values are clamped so
+ * scrolling before or after the stack cannot produce invalid transforms.
  */
-export function stackPose(depth: number, count: number): StackPose {
-  const d = Math.max(depth, 0);
+export function stackCardPose(progress: number, index: number, count: number): StackCardPose {
+  const total = Math.max(1, Math.floor(count));
+  const cardIndex = Math.min(Math.max(0, Math.floor(index)), total - 1);
+  const depth = total - cardIndex - 1;
+  const start = cardIndex / total;
+  const localProgress = start === 1 ? 0 : clamp01((progress - start) / (1 - start));
+  const recession = localProgress * depth;
+
   return {
-    x: 0,
-    y: d * STACK_MOTION.spacing,
-    scale: Math.max(1 - d * STACK_MOTION.scaleStep, 0.7),
-    rotate: 0,
-    opacity: Math.max(1 - d * STACK_MOTION.opacityStep, 0.75),
-    zIndex: count - d,
+    scale: 1 - recession * STACK_MOTION.scaleStep,
+    opacity: 1 - recession * STACK_MOTION.opacityStep,
   };
-}
-
-/** Rotates the deck by `steps` (positive = front card drops to the back). */
-export function rotateOrder(order: readonly number[], steps: number): number[] {
-  if (order.length === 0) return [];
-  const n = order.length;
-  const shift = ((steps % n) + n) % n;
-  return [...order.slice(shift), ...order.slice(0, shift)];
-}
-
-/** Which way a released drag should step the deck, if either. */
-export function decideSwipe(offsetX: number, velocityX: number): "next" | "prev" | null {
-  if (offsetX <= -STACK_MOTION.swipeThresholdPx || velocityX <= -STACK_MOTION.swipeVelocity) {
-    return "next";
-  }
-  if (offsetX >= STACK_MOTION.swipeThresholdPx || velocityX >= STACK_MOTION.swipeVelocity) {
-    return "prev";
-  }
-  return null;
 }

@@ -392,30 +392,45 @@
 }
 
 /*
- * Services stacked deck (components/Services.tsx)
+ * Services sticky stack (components/Services.tsx)
  *
- * The Framer "Stacked Card" auto-slide: the front card drops horizontally
- * off to the left while the next card scales up from behind it. Motion is
- * driven by motion/react from JS (see lib/servicesStack.ts); CSS here only
- * reserves room for the cascade peek and lets vertical touch scrolling pass
- * through while horizontal drags belong to the front card. See
- * docs/services-stack-animation.md.
+ * Each card stays in normal flow, then sticks below the 80px site header.
+ * Inline top offsets leave a small strip of every earlier card visible as
+ * the next card overlaps it. Motion supplies the scroll-linked scale/fade;
+ * reduced-motion users get an ordinary, non-sticky list instead.
  */
-.services-stack__stage {
-  /* Room for the back cards' peek + shadow below the front card. */
-  padding-bottom: 28px;
-  touch-action: pan-y;
+.services-stack {
+  --services-sticky-top: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  /* Give the final card room to settle before the next section arrives. */
+  padding-bottom: clamp(48px, 10vh, 96px);
 }
 
 .services-stack__card {
-  touch-action: pan-y;
+  position: sticky;
+  transform-origin: center top;
   will-change: transform, opacity;
-  -webkit-user-select: none;
-  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .services-stack {
+    --services-sticky-top: 7rem;
+    gap: 32px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .services-stack {
+    padding-bottom: 0;
+  }
+
   .services-stack__card {
+    position: static;
+    transform: none !important;
+    opacity: 1 !important;
     will-change: auto;
   }
 }
