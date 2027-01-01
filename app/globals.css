@@ -672,6 +672,16 @@
 }
 
 /*
+ * Selected work cards: a tight 5px corner radius. Scoped to the carousel
+ * so the shared --radius-card (20px) still applies to every other card.
+ * The focus ring on the card link is squared to match.
+ */
+.work-carousel .card,
+.work-carousel .card a:focus-visible {
+  border-radius: 5px;
+}
+
+/*
  * Services sticky stack (components/Services.tsx)
  *
  * Each card stays in normal flow, then sticks below the 80px site header.
