@@ -14,7 +14,16 @@ export default function Hero() {
       <div className="container-site relative text-center">
         <Reveal className="mx-auto max-w-5xl 3xl:max-w-6xl 4xl:max-w-7xl">
           <p className="eyebrow mb-6 md:mb-8">{hero.eyebrow}</p>
-          <div className="flex flex-col items-stretch justify-center gap-3 xs:flex-row xs:items-center">
+          {/*
+            Sub-heading above the buttons, at 2.5x its previous hero sizes
+            (base ~1.25rem → 3.125rem, xs 1.5rem → 3.75rem, md 1.875rem →
+            4.6875rem, 3xl 2.25rem → 5.625rem). The global .subheading
+            size is unchanged — this scale is hero-only, via utilities.
+          */}
+          <p className="subheading mx-auto max-w-6xl font-semibold leading-[1.15] text-foreground text-[3.125rem] xs:text-[3.75rem] md:text-[4.6875rem] 3xl:text-[5.625rem]">
+            {hero.subheading}
+          </p>
+          <div className="mt-6 flex flex-col items-stretch justify-center gap-3 xs:flex-row xs:items-center md:mt-8">
             <Button href={hero.primaryCta.href} showArrow className="w-full xs:w-auto">
               {hero.primaryCta.label}
             </Button>
@@ -22,9 +31,6 @@ export default function Hero() {
               {hero.secondaryCta.label}
             </Button>
           </div>
-          <p className="subheading mx-auto mt-6 max-w-3xl font-semibold text-foreground xs:text-2xl md:mt-8 md:text-3xl 3xl:text-4xl">
-            {hero.subheading}
-          </p>
         </Reveal>
       </div>
 

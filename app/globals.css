@@ -748,11 +748,10 @@
  * .hero-home adds the marquee's line box, the 6rem stand-off, and a small
  * breathing gap (clamp(20px, 4vh, 40px)) to its bottom padding.
  * Together with justify-content: flex-end — which anchors the hero
- * content (eyebrow, buttons, then the sub-heading) to the bottom of the
+ * content (eyebrow, sub-heading, then buttons) to the bottom of the
  * remaining content box instead of centring it — this keeps the buttons
- * pushed down just above the marquee, with the sub-heading in the
- * narrowed gap between them: buttons → sub-heading → that small gap →
- * marquee, at every viewport height. The marquee's own bottom: 6rem is
+ * pushed down just above the marquee: sub-heading → buttons → that small
+ * gap → marquee, at every viewport height. The marquee's own bottom: 6rem is
  * an exact 6rem gap from the hero section's bottom edge — the section
  * has no border, so padding edge and border edge coincide.
  * The section itself is the positioning context (it carries Tailwind's
