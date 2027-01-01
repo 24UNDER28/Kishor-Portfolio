@@ -308,13 +308,18 @@
     line-height: 1.04;
   }
 
-  /* Hero headline: oversized editorial display type for the portfolio name. */
+  /*
+   * Hero headline: oversized editorial display type for the portfolio name.
+   * The size is doubled (2x the original clamp(2.75rem, 8vw + 1rem, 8rem)
+   * scale) for the bottom-of-hero text marquee, and supplied per breakpoint
+   * as --hero-marquee-size by .hero-home (see the hero marquee block below);
+   * the fallback here is the doubled base size.
+   */
   .hero-title {
-    font-size: clamp(2.75rem, 8vw + 1rem, 8rem);
+    font-size: var(--hero-marquee-size, clamp(5.5rem, 16vw + 2rem, 16rem));
     font-weight: 900;
     letter-spacing: -0.055em;
     line-height: 0.96;
-    text-wrap: balance;
   }
 
   .display-2 {
@@ -332,10 +337,6 @@
   /* Large monitors / TVs viewed from a distance: display type keeps
    * scaling past the desktop caps instead of looking lost at 1920px+. */
   @media (min-width: 1920px) {
-    .hero-title {
-      font-size: clamp(8rem, 8.5vw, 10.5rem);
-    }
-
     .display-1 {
       font-size: clamp(4.75rem, 4vw, 6rem);
     }
@@ -350,10 +351,6 @@
   }
 
   @media (min-width: 2560px) {
-    .hero-title {
-      font-size: clamp(10.5rem, 7.5vw, 13rem);
-    }
-
     .display-1 {
       font-size: clamp(6rem, 3.4vw, 7rem);
     }
@@ -368,10 +365,6 @@
   }
 
   @media (min-width: 3840px) {
-    .hero-title {
-      font-size: clamp(13rem, 6.5vw, 16rem);
-    }
-
     .display-1 {
       font-size: clamp(7rem, 3vw, 8.5rem);
     }
@@ -712,6 +705,106 @@
     min-height: calc(var(--services-card-h) * 2);
     transform: none !important;
     opacity: 1 !important;
+    will-change: auto;
+  }
+}
+
+/*
+ * Hero name marquee (components/Hero.tsx)
+ *
+ * The portfolio name sits on one line in all caps along the lower part of
+ * the hero, scrolling endlessly sideways. Its font size is double the
+ * original hero-title scale (see .hero-title) and is supplied here as
+ * --hero-marquee-size so this block also knows how much room to reserve:
+ * .hero-home adds the marquee's line box plus the 6rem stand-off to its
+ * bottom padding, which (1) keeps the centred hero content above the
+ * marquee instead of underneath it, and (2) makes the marquee's own
+ * bottom: 6rem an exact 6rem gap from the hero section's bottom edge —
+ * the section has no border, so padding edge and border edge coincide.
+ * The section itself is the positioning context (it carries Tailwind's
+ * `relative`) and clips the track (`overflow-hidden`).
+ */
+.hero-home {
+  --hero-marquee-size: clamp(5.5rem, 16vw + 2rem, 16rem);
+  /* Scroll speed is kept roughly constant (~100px/s) as the type grows:
+   * one repeat of the name is ~10.8em wide at every size, so the loop
+   * duration grows with the breakpoints below. */
+  --hero-marquee-duration: 14s;
+  padding-bottom: calc(6rem + var(--hero-marquee-size) * 0.96);
+}
+
+.hero-marquee {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 6rem;
+  overflow: hidden;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee var(--hero-marquee-duration, 14s) linear infinite;
+  will-change: transform;
+}
+
+.hero-marquee:hover .hero-marquee__track {
+  animation-play-state: paused;
+}
+
+.hero-marquee__chunk {
+  flex-shrink: 0;
+  /* Travelling gap between repeats. It lives inside each chunk (padding,
+   * not track gap) so both halves of the track are exactly one chunk wide
+   * and the -50% loop below is seamless. */
+  padding-inline-end: 0.3em;
+}
+
+@keyframes hero-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-home {
+    --hero-marquee-duration: 18s;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-home {
+    --hero-marquee-duration: 22s;
+  }
+}
+
+@media (min-width: 1920px) {
+  .hero-home {
+    --hero-marquee-size: clamp(16rem, 17vw, 21rem);
+    --hero-marquee-duration: 30s;
+  }
+}
+
+@media (min-width: 2560px) {
+  .hero-home {
+    --hero-marquee-size: clamp(21rem, 15vw, 26rem);
+    --hero-marquee-duration: 38s;
+  }
+}
+
+@media (min-width: 3840px) {
+  .hero-home {
+    --hero-marquee-size: clamp(26rem, 13vw, 32rem);
+    --hero-marquee-duration: 46s;
+  }
+}
+
+/* Reduced motion: no scrolling — the name sits still on its one line,
+ * starting at the hero's left edge (still clipped by the section). */
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee__track {
+    animation: none;
     will-change: auto;
   }
 }
