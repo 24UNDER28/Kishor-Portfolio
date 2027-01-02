@@ -8,8 +8,15 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className="page-hero hero-home relative overflow-hidden"
     >
-      {/* Decorative backdrop: soft brand glow only. Hidden from assistive tech. */}
+      {/* Decorative backdrop: soft brand glow and animated vertical hairlines. Hidden from assistive tech. */}
       <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[80%]" />
+      <div aria-hidden="true" className="hero-lines pointer-events-none absolute inset-0">
+        <span className="hero-lines__line" />
+        <span className="hero-lines__line" />
+        <span className="hero-lines__line" />
+        <span className="hero-lines__line" />
+        <span className="hero-lines__line" />
+      </div>
 
       <div className="container-site relative text-center">
         <Reveal className="mx-auto max-w-5xl 3xl:max-w-6xl 4xl:max-w-7xl">
