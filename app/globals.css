@@ -876,3 +876,121 @@
     radial-gradient(45% 45% at 85% 10%, color-mix(in srgb, var(--palette-teal) 16%, transparent) 0%, transparent 70%),
     radial-gradient(40% 40% at 15% 20%, color-mix(in srgb, var(--palette-cobalt) 8%, transparent) 0%, transparent 75%);
 }
+
+/*
+ * Hero vertical lines (components/Hero.tsx)
+ *
+ * Five evenly spaced, full-height hairlines sit behind the hero content with
+ * a soft, brand-tinted highlight travelling along each one. Pure CSS: the
+ * highlights use staggered durations, negative delays (so they are already
+ * mid-sweep on load) and alternating directions to avoid lockstep motion.
+ * The layer is masked at both ends so the lines dissolve into the white page
+ * rather than stopping abruptly. Decorative only — hidden from assistive tech.
+ */
+.hero-lines {
+  display: flex;
+  justify-content: space-evenly;
+  padding-inline: clamp(16px, 4vw, 96px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 14%,
+    #000 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 14%,
+    #000 84%,
+    transparent 100%
+  );
+}
+
+.hero-lines__line {
+  --line-glow: color-mix(in srgb, var(--palette-teal) 60%, transparent);
+  --line-duration: 11s;
+  --line-delay: 0s;
+  --line-direction: normal;
+
+  position: relative;
+  flex: 0 0 1px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--border) 70%, transparent) 12%,
+    color-mix(in srgb, var(--border) 70%, transparent) 88%,
+    transparent
+  );
+}
+
+/* The travelling highlight is a short gradient band inside a full-height
+ * pseudo-element, so animating background-position never changes layout.
+ * At 36% band height, -60%..160% sweeps completely past both ends. */
+.hero-lines__line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--line-glow) 50%,
+    transparent
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 36%;
+  background-position-y: -60%;
+  filter: drop-shadow(0 0 4px var(--line-glow));
+  animation: hero-line-travel var(--line-duration) ease-in-out var(--line-delay) infinite;
+  animation-direction: var(--line-direction);
+}
+
+@keyframes hero-line-travel {
+  from {
+    background-position-y: -60%;
+  }
+  to {
+    background-position-y: 160%;
+  }
+}
+
+.hero-lines__line:nth-child(1) {
+  --line-glow: color-mix(in srgb, var(--palette-brick) 55%, transparent);
+  --line-duration: 12s;
+  --line-delay: -2s;
+}
+
+.hero-lines__line:nth-child(2) {
+  --line-glow: color-mix(in srgb, var(--palette-teal) 65%, transparent);
+  --line-duration: 10s;
+  --line-delay: -6s;
+  --line-direction: reverse;
+}
+
+.hero-lines__line:nth-child(3) {
+  --line-glow: color-mix(in srgb, var(--palette-cobalt) 45%, transparent);
+  --line-duration: 14s;
+  --line-delay: -9s;
+}
+
+.hero-lines__line:nth-child(4) {
+  --line-glow: color-mix(in srgb, var(--palette-teal) 65%, transparent);
+  --line-duration: 11s;
+  --line-delay: -4s;
+  --line-direction: reverse;
+}
+
+.hero-lines__line:nth-child(5) {
+  --line-glow: color-mix(in srgb, var(--palette-brick) 45%, transparent);
+  --line-duration: 13s;
+  --line-delay: -7s;
+}
+
+/* Reduced motion: keep the static hairlines, drop the travelling highlights. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-lines__line::after {
+    animation: none;
+    opacity: 0;
+  }
+}
