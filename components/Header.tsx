@@ -37,7 +37,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-0 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="container-site flex h-16 items-center justify-between gap-4 sm:h-20">
         <Link
           href="/"

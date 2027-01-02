@@ -780,8 +780,16 @@
  * has no border, so padding edge and border edge coincide.
  * The section itself is the positioning context (it carries Tailwind's
  * `relative`) and clips the track (`overflow-hidden`).
+ *
+ * Stacking: the hero sits at z-index 1, above the global header (z-0 in
+ * components/Header.tsx), so the hero section overlaps the sticky header
+ * while it scrolls through the top of the viewport. `position: relative`
+ * is repeated here (the section also carries Tailwind's `relative`) so the
+ * z-index applies from this block alone.
  */
 .hero-home {
+  position: relative;
+  z-index: 1;
   --hero-marquee-size: clamp(5.5rem, 16vw + 2rem, 16rem);
   /* Scroll speed is kept roughly constant (~100px/s) as the type grows:
    * one repeat of the name is ~6.9em wide in Thunder (900, LC) at every
