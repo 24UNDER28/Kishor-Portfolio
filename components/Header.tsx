@@ -37,8 +37,22 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-0 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="container-site flex h-16 items-center justify-between gap-4 sm:h-20">
+    <>
+      {/* Layered header/hero stacking (see .hero-home in globals.css):
+          sticky bar spacer + background (z-[1]) < homepage hero (z-2) <
+          fixed menu header (z-[3], below).
+        Sticky/fixed elements always create stacking contexts, so the bar
+        and the menu must be separate elements for the hero to sit between
+        them — inside one sticky <header> the menu could never paint above
+        the hero. The spacer reserves the bar's flow height (h-16/sm:h-20,
+        matched by the fixed header's menu bar) and carries its
+        background; it is decorative (aria-hidden), the semantic <header>
+        with the menu overlays the same box. */}
+      <div aria-hidden="true" className="sticky top-0 z-[1] h-16 sm:h-20">
+        <div className="absolute inset-0 border-b border-border bg-background/90 backdrop-blur-md" />
+      </div>
+      <header className="fixed inset-x-0 top-0 z-[3]">
+        <div className="container-site flex h-16 items-center justify-between gap-4 sm:h-20">
         <Link
           href="/"
           className="group inline-flex min-w-0 items-center gap-2 sm:gap-2.5 text-lg font-semibold tracking-tight text-foreground"
@@ -130,7 +144,8 @@ export default function Header() {
             </nav>
           </motion.div>
         ) : null}
-      </AnimatePresence>
-    </header>
+        </AnimatePresence>
+      </header>
+    </>
   );
 }
