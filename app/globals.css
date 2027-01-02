@@ -781,15 +781,26 @@
  * The section itself is the positioning context (it carries Tailwind's
  * `relative`) and clips the track (`overflow-hidden`).
  *
- * Stacking: the hero sits at z-index 1, above the global header (z-0 in
- * components/Header.tsx), so the hero section overlaps the sticky header
- * while it scrolls through the top of the viewport. `position: relative`
- * is repeated here (the section also carries Tailwind's `relative`) so the
- * z-index applies from this block alone.
+ * Stacking & header overlay: the hero is pulled up under the header by the
+ * header's own height (negative margin-top below), so it extends to the top
+ * of the viewport on load instead of starting underneath the header bar.
+ * Layer order inside that overlap:
+ *   header bar background (z-[1] sticky spacer in components/Header.tsx)
+ *   < this hero (z-index: 2) — the homepage sits above the header bar
+ *   < fixed menu header (z-[3]) — logo/nav/buttons stay visible and
+ *     clickable above the hero, including while it scrolls past. (Bar and
+ *     menu are separate elements because sticky/fixed always create
+ *     stacking contexts; see the comment in Header.tsx.)
+ * `position: relative` is repeated here (the section also carries Tailwind's
+ * `relative`) so the z-index applies from this block alone. The negative
+ * margin matches the header content height (h-16 below sm, sm:h-20 at
+ * ≥40rem); the bar's bottom border lives inside that height on the header's
+ * background layer, so no +1px adjustment is needed.
  */
 .hero-home {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  margin-top: -4rem;
   --hero-marquee-size: clamp(5.5rem, 16vw + 2rem, 16rem);
   /* Scroll speed is kept roughly constant (~100px/s) as the type grows:
    * one repeat of the name is ~6.9em wide in Thunder (900, LC) at every
@@ -799,6 +810,14 @@
   padding-bottom: calc(
     6rem + var(--hero-marquee-size) * 0.96 + clamp(20px, 4vh, 40px)
   );
+}
+
+/* At sm the header grows to h-20 (5rem) — pull the hero up by the same
+ * amount so it still reaches the top of the viewport under the header. */
+@media (min-width: 40rem) {
+  .hero-home {
+    margin-top: -5rem;
+  }
 }
 
 .hero-marquee {
