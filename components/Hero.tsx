@@ -9,7 +9,9 @@ export default function Hero() {
       className="page-hero hero-home relative overflow-hidden"
     >
       {/* Decorative backdrop: soft brand glow, animated vertical hairlines, and
-          a subtle noise grain over both. Hidden from assistive tech. */}
+          an animated noise grain over both. Hidden from assistive tech.
+          .hero-noise is oversized in CSS (see globals.css) so its jitter
+          animation never exposes an edge. */}
       <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[80%]" />
       <div aria-hidden="true" className="hero-lines pointer-events-none absolute inset-0">
         <span className="hero-lines__line" />
@@ -18,7 +20,7 @@ export default function Hero() {
         <span className="hero-lines__line" />
         <span className="hero-lines__line" />
       </div>
-      <div aria-hidden="true" className="hero-noise pointer-events-none absolute inset-0" />
+      <div aria-hidden="true" className="hero-noise pointer-events-none absolute" />
 
       <div className="container-site relative text-center">
         <Reveal className="mx-auto max-w-5xl 3xl:max-w-6xl 4xl:max-w-7xl">

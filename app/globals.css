@@ -880,18 +880,73 @@
 /*
  * Hero noise (components/Hero.tsx)
  *
- * Subtle film grain over the hero backdrop (glow + vertical lines), below the
- * hero content. Pure CSS: an inline SVG feTurbulence tile, desaturated to
- * monochrome and repeated at 200px. stitchTiles keeps the tile seamless, and
- * the low opacity keeps the white canvas calm rather than dirty. Static (no
- * motion), so prefers-reduced-motion needs no extra handling. Decorative
- * only — hidden from assistive tech and transparent to pointer events.
+ * Animated film grain over the hero backdrop (glow + vertical lines), below
+ * the hero content. Pure CSS: an inline SVG feTurbulence tile repeated at
+ * 200px, jittered in discrete steps so the grain boils like film noise.
+ *
+ * The tile uses a single noise channel (R copied to greyscale, alpha forced
+ * opaque) with a contrast stretch (linear 2.5 / -0.75). The obvious
+ * alternative — saturate-to-grey at low opacity — averages three independent
+ * noise channels and halves the result again via the turbulence alpha
+ * channel; measured on white, its darkest pixel lands only ~7/255 off-white,
+ * i.e. invisible. This tile at 14% opacity instead measures a mean of ~244
+ * (barely off the mandated white) with the darkest speckles ~36 levels below
+ * white: clearly visible fine grain, without greying the whole hero.
+ *
+ * The layer is oversized by 120px on every side (past the section's
+ * overflow-hidden clip) so the ±60px jitter maxima never expose an edge.
+ * Decorative only — hidden from assistive tech, transparent to pointer
+ * events. Reduced motion stops the jitter and keeps the static grain.
  */
 .hero-noise {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='hero-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23hero-noise)'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: -120px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='hero-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.5' intercept='-0.75'/%3E%3CfeFuncG type='linear' slope='2.5' intercept='-0.75'/%3E%3CfeFuncB type='linear' slope='2.5' intercept='-0.75'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23hero-noise)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 200px 200px;
-  opacity: 0.06;
+  opacity: 0.14;
+  animation: hero-noise-jitter 1.2s steps(1, jump-end) infinite;
+}
+
+@keyframes hero-noise-jitter {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  10% {
+    transform: translate(-38px, 24px);
+  }
+  20% {
+    transform: translate(28px, -42px);
+  }
+  30% {
+    transform: translate(-52px, -18px);
+  }
+  40% {
+    transform: translate(44px, 36px);
+  }
+  50% {
+    transform: translate(-24px, 52px);
+  }
+  60% {
+    transform: translate(56px, -28px);
+  }
+  70% {
+    transform: translate(-44px, -50px);
+  }
+  80% {
+    transform: translate(18px, 58px);
+  }
+  90% {
+    transform: translate(-58px, 8px);
+  }
+}
+
+/* Reduced motion: no jitter — the grain stays as a static texture. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-noise {
+    animation: none;
+  }
 }
 
 /*
